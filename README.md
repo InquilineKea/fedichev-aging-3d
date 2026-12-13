@@ -23,6 +23,13 @@ for a while, Level 2 lowers `D0`, Level 3 lowers `theta`.
 
 ## What is in the app
 
+- **One human**: a single person walks along their own valley `U(z0)`; rows further back are the
+  same valley in later years. Disruptions (fall, hip fracture, infection, surgery) are a kick
+  to `z0` plus a stress force `J` for some weeks, which tilts the valley. Uses the `human`
+  preset, tuned to the paper's human numbers (limit 120 yr, median 78, mortality doubling
+  7.7 yr; recovery time at 40 is 6.1 weeks against the paper's 4, because Eq. 1 cannot match
+  all four). Shock sizes are assumptions, see `src/person/model.js`.
+
 - **Aging model**: the cohort diffuses on the landscape `U(z0)` drawn for every age. The
   green line is the well, the red line the barrier top; they merge at `tmax`. Dead
   individuals stack at the edge by age of death. Charts show survival, log mortality,

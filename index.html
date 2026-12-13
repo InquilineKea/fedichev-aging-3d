@@ -10,13 +10,19 @@
 <header>
   <div class="title">Aging regimes lab <span>Fedichev &amp; Gruber minimal model, with rule changes</span></div>
   <nav>
-    <button data-tab="aging" class="on">Aging model</button>
+    <button data-tab="person" class="on">One human</button>
+    <button data-tab="aging">Cohort model</button>
     <button data-tab="matrix">Robustness matrix</button>
     <button data-tab="wealth">Sugarscape (Origin of Wealth)</button>
   </nav>
 </header>
 <main>
-  <section id="tab-aging" class="tab on">
+  <section id="tab-person" class="tab on">
+    <aside class="left" id="person-controls"></aside>
+    <div class="view"><div class="canvas" id="person-canvas"></div><div class="hud" id="person-hud"></div><div class="legend" id="person-legend"></div></div>
+    <aside class="right"><div class="charts" id="person-charts"></div></aside>
+  </section>
+  <section id="tab-aging" class="tab">
     <aside class="left" id="aging-controls"></aside>
     <div class="view"><div class="canvas" id="aging-canvas"></div><div class="hud" id="aging-hud"></div><div class="legend" id="aging-legend"></div></div>
     <aside class="right">

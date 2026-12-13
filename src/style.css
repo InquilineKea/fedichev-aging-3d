@@ -40,3 +40,4 @@ tr.axis td { background:#1b2129; color:var(--dim); font-size:11px; text-transfor
 #matrix h2 { font-size:15px; margin:18px 0 4px; } #matrix p { color:var(--dim); max-width:980px; margin:4px 0 10px; }
 .bar { height:4px; background:var(--line); border-radius:2px; margin:6px 0; } .bar div { height:100%; background:var(--acc); border-radius:2px; width:0; }
 td.num { text-align:right; font-variant-numeric:tabular-nums; } td.up { color:#6fdd8b; } td.dn { color:#ff8a80; }
+button.shock { display:block; width:100%; text-align:left; margin:4px 0; } button.shock.on { border-color:var(--amber, #ffb000); }

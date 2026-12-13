@@ -50,6 +50,14 @@ export const PRESETS = {
     eps0: 8, lamP: 1, theta: 8 / 120, g: 1, lam: 0.008, J0: 0, D0: 1.48,
     tEnd: 150, dt: 0.01, regime: 'stable',
   },
+  human: {
+    // Tuned to the human numbers quoted in the paper: tmax 120 yr, median about 78 yr,
+    // mortality doubling about 8 yr. Recovery time at 40 comes out at 6 weeks (paper: about 4).
+    label: 'Human (tuned to the paper\'s human numbers)',
+    unit: 'yr',
+    eps0: 11, lamP: 1, theta: 0.0492, g: 1, lam: 1.1, J0: 0, D0: 13.68,
+    tEnd: 130, dt: 0.005, regime: 'stable',
+  },
   unstable: {
     label: 'Unstable (fly/worm-like)',
     unit: 'd',
