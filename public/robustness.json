@@ -1,0 +1,1432 @@
+{
+ "stable": {
+  "preset": "stable",
+  "regime": "stable",
+  "rows": [
+   {
+    "axis": "baseline",
+    "key": "paper",
+    "label": "Paper model (Eq. 1)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 86.51000000000735,
+    "q99": 105.71000000001717,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.96, doubling 5.90 yr"
+     },
+     "variance": {
+      "grade": "pass",
+      "text": "1/var linear R2 0.97, pole 95.97 vs tmax 113, rho 1.16"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.98, zero at 95.73 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 110 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +11.4%, 99th pct +6.9%"
+     },
+     "gap": {
+      "grade": "weak",
+      "text": "gap ~ D0^0.64 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.39, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 8.65 after stopping; life gained per treated time 0.00",
+      "memory": 1.8691727658681317e-17,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "rep",
+    "key": "micro",
+    "label": "Micro: fast modes + discrete damage sites",
+    "variant": {
+     "rep": "micro",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 70.02999999999892,
+    "q99": 117.54000000002323,
+    "tMax": 109.34999999999593,
+    "claims": {
+     "gompertz": {
+      "grade": "weak",
+      "text": "R2 0.92, doubling 15.16 yr"
+     },
+     "variance": {
+      "grade": "fail",
+      "text": "1/var linear R2 0.93, pole 76.31 vs tmax 109, rho 0.46"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.93, zero at 82.53 vs tmax 109"
+     },
+     "maxlife": {
+      "grade": "fail",
+      "text": "99.9th pct 144 vs tmax 109"
+     },
+     "noise": {
+      "grade": "fail",
+      "text": "D0 x0.5: median +17.7%, 99th pct +17.7%"
+     },
+     "gap": {
+      "grade": "fail",
+      "text": "gap ~ D0^0.54 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "weak",
+      "text": "theta x0.7: median x1.43, 99th pct x1.58 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.50% of the z0 shift remains 7.00 after stopping; life gained per treated time -0.03",
+      "memory": 0.005047727562664883,
+      "gain": -0.03476224475224649
+     }
+    }
+   },
+   {
+    "axis": "rep",
+    "key": "sr",
+    "label": "Saturating removal (Karin-Alon comparator)",
+    "variant": {
+     "rep": "sr",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 68.14999999999796,
+    "q99": 89.17000000000871,
+    "tMax": 120,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.99, doubling 7.42 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.98, pole 100 vs tmax 120, rho 0.94"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.95, zero at 101 vs tmax 120"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 94.23 vs tmax 120"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +42.6%, 99th pct +22.6%"
+     },
+     "gap": {
+      "grade": "pass",
+      "text": "gap ~ D0^1.08 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.35, 99th pct x1.37 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "weak",
+      "text": "-23.62% of the z0 shift remains 6.81 after stopping; life gained per treated time 0.11",
+      "memory": -0.23623183215913196,
+      "gain": 0.1057393005624878
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "poisson",
+    "label": "Poisson jumps (per-individual Z)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "poisson",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 86.15000000000717,
+    "q99": 127.12000000002813,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "weak",
+      "text": "R2 0.94, doubling 13.13 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.97, pole 88.38 vs tmax 113, rho 1.03"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.98, zero at 91.32 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "fail",
+      "text": "99.9th pct 149 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +11.4%, 99th pct +8.1%"
+     },
+     "gap": {
+      "grade": "weak",
+      "text": "gap ~ D0^0.64 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.39, 99th pct x1.39 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.46% of the z0 shift remains 8.62 after stopping; life gained per treated time 0.01",
+      "memory": 0.004556575355783601,
+      "gain": 0.005371251692799782
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "saturating",
+    "label": "Saturating (finite sites)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "saturating",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 110.0500000000194,
+    "q99": 137.28000000002012,
+    "tMax": 176.95000000000599,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.97, doubling 8.63 yr"
+     },
+     "variance": {
+      "grade": "fail",
+      "text": "1/var linear R2 0.98, pole 123 vs tmax 177, rho 0.81"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.98, zero at 127 vs tmax 177"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 146 vs tmax 177"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +16.5%, 99th pct +9.3%"
+     },
+     "gap": {
+      "grade": "fail",
+      "text": "gap ~ D0^0.43 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.38, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 11.01 after stopping; life gained per treated time 0.00",
+      "memory": 0,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "accelerating",
+    "label": "Self-accelerating (damage begets damage)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "accelerating",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 56.60999999999731,
+    "q99": 67.8399999999978,
+    "tMax": 63.44999999999853,
+    "claims": {
+     "gompertz": {
+      "grade": "weak",
+      "text": "R2 0.93, doubling 3.49 yr"
+     },
+     "variance": {
+      "grade": "pass",
+      "text": "1/var linear R2 0.96, pole 72.35 vs tmax 63.45, rho 1.07"
+     },
+     "slowing": {
+      "grade": "pass",
+      "text": "R2 0.96, zero at 69.66 vs tmax 63.45"
+     },
+     "maxlife": {
+      "grade": "weak",
+      "text": "99.9th pct 73.26 vs tmax 63.45"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +6.6%, 99th pct +4.3%"
+     },
+     "gap": {
+      "grade": "pass",
+      "text": "gap ~ D0^1.11 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.40, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 5.66 after stopping; life gained per treated time 0.00",
+      "memory": 1.000118754764636e-12,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "feedback",
+    "label": "Stress feedback (rate rises with z0)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "feedback",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 76.57000000000227,
+    "q99": 93.47000000001091,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "weak",
+      "text": "R2 0.95, doubling 5.39 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.98, pole 81.78 vs tmax 113, rho 1.04"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.99, zero at 83.84 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 101 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +15.1%, 99th pct +11.1%"
+     },
+     "gap": {
+      "grade": "fail",
+      "text": "gap ~ D0^0.50 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.39, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.17% of the z0 shift remains 7.66 after stopping; life gained per treated time 0.15",
+      "memory": 0.0017172620064972134,
+      "gain": 0.14975577902578913
+     }
+    }
+   },
+   {
+    "axis": "noise",
+    "key": "colored",
+    "label": "Coloured (OU, finite memory)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "colored",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 87.56000000000789,
+    "q99": 106.41000000001753,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.97, doubling 5.84 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.98, pole 90.11 vs tmax 113, rho 1.12"
+     },
+     "slowing": {
+      "grade": "pass",
+      "text": "R2 0.98, zero at 103 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 112 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +10.5%, 99th pct +7.6%"
+     },
+     "gap": {
+      "grade": "weak",
+      "text": "gap ~ D0^0.62 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.38, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 8.76 after stopping; life gained per treated time 0.00",
+      "memory": 1.8754785041134176e-17,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "noise",
+    "key": "multiplicative",
+    "label": "Multiplicative (grows with |z0|)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "multiplicative",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 91.31000000000981,
+    "q99": 111.4200000000201,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.97, doubling 6.54 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.97, pole 94.00 vs tmax 113, rho 1.14"
+     },
+     "slowing": {
+      "grade": "pass",
+      "text": "R2 0.98, zero at 96.94 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 119 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +10.1%, 99th pct +6.8%"
+     },
+     "gap": {
+      "grade": "pass",
+      "text": "gap ~ D0^0.78 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.38, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 9.13 after stopping; life gained per treated time 0.00",
+      "memory": 0,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "noise",
+    "key": "heavy",
+    "label": "Heavy-tailed (rare large shocks)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "heavy",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 85.92000000000705,
+    "q99": 104.83000000001672,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.96, doubling 6.20 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.96, pole 94.06 vs tmax 113, rho 1.17"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.98, zero at 94.74 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 111 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +12.1%, 99th pct +7.7%"
+     },
+     "gap": {
+      "grade": "weak",
+      "text": "gap ~ D0^0.63 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.39, 99th pct x1.36 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 8.59 after stopping; life gained per treated time 0.00",
+      "memory": 3.3586634390827615e-16,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "shape",
+    "key": "cubic",
+    "label": "Cubic g3 z^3 (symmetric, two-sided)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "cubic",
+     "env": "constant"
+    },
+    "med": 106.31000000001748,
+    "q99": 119.70000000002433,
+    "tMax": 120.04999999999532,
+    "claims": {
+     "gompertz": {
+      "grade": "pass",
+      "text": "R2 0.97, doubling 4.34 yr"
+     },
+     "variance": {
+      "grade": "pass",
+      "text": "1/var linear R2 0.99, pole 116 vs tmax 120, rho 1.02"
+     },
+     "slowing": {
+      "grade": "pass",
+      "text": "R2 0.99, zero at 113 vs tmax 120"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 123 vs tmax 120"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +6.6%, 99th pct +4.1%"
+     },
+     "gap": {
+      "grade": "pass",
+      "text": "gap ~ D0^0.95 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.40, 99th pct x1.39 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.60% of the z0 shift remains 10.63 after stopping; life gained per treated time -2.81",
+      "memory": 0.006001807130334383,
+      "gain": -2.805835449785693
+     }
+    }
+   },
+   {
+    "axis": "shape",
+    "key": "wall",
+    "label": "Linear + fixed failure threshold",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "wall",
+     "env": "constant"
+    },
+    "med": 130.11000000002664,
+    "q99": 150,
+    "tMax": 120.04999999999532,
+    "claims": {
+     "gompertz": {
+      "grade": "fail",
+      "text": "R2 0.33, doubling -4.54 yr"
+     },
+     "variance": {
+      "grade": "pass",
+      "text": "1/var linear R2 0.99, pole 121 vs tmax 120, rho 1.01"
+     },
+     "slowing": {
+      "grade": "pass",
+      "text": "R2 0.99, zero at 118 vs tmax 120"
+     },
+     "maxlife": {
+      "grade": "weak",
+      "text": "99.9th pct 150 vs tmax 120"
+     },
+     "noise": {
+      "grade": "fail",
+      "text": "D0 x0.5: median +0.0%, 99th pct +0.0%"
+     },
+     "gap": {
+      "grade": "fail",
+      "text": "gap ~ D0^n/a (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.41, 99th pct x1.50 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 13.01 after stopping; life gained per treated time 0.00",
+      "memory": 2.7227587480485557e-18,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "seasonal",
+    "label": "Periodic stress J0(t)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "seasonal"
+    },
+    "med": 46.54999999999931,
+    "q99": 57.969999999997036,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "fail",
+      "text": "R2 0.66, doubling 4.21 yr"
+     },
+     "variance": {
+      "grade": "fail",
+      "text": "1/var linear R2 0.19, pole 84.75 vs tmax 113, rho 1.85"
+     },
+     "slowing": {
+      "grade": "fail",
+      "text": "R2 0.22, zero at 82.44 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "weak",
+      "text": "99.9th pct 63.00 vs tmax 113"
+     },
+     "noise": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +11.2%, 99th pct +0.2%"
+     },
+     "gap": {
+      "grade": "fail",
+      "text": "gap ~ D0^0.09 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.31, 99th pct x1.34 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "-0.07% of the z0 shift remains 4.65 after stopping; life gained per treated time 0.00",
+      "memory": -0.0007477500977082616,
+      "gain": 0.001380594342996449
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "extrinsic",
+    "label": "Extrinsic age-independent mortality",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "extrinsic"
+    },
+    "med": 84.0600000000061,
+    "q99": 103.33000000001596,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "weak",
+      "text": "R2 0.85, doubling 9.61 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.97, pole 93.91 vs tmax 113, rho 1.16"
+     },
+     "slowing": {
+      "grade": "pass",
+      "text": "R2 0.98, zero at 95.91 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 111 vs tmax 113"
+     },
+     "noise": {
+      "grade": "weak",
+      "text": "D0 x0.5: median +11.5%, 99th pct +8.2%"
+     },
+     "gap": {
+      "grade": "fail",
+      "text": "gap ~ D0^0.38 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.39, 99th pct x1.38 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 8.41 after stopping; life gained per treated time 0.00",
+      "memory": 1.2767614398750168e-16,
+      "gain": 0
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "hetero",
+    "label": "Individual heterogeneity (eps0, theta)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "hetero"
+    },
+    "med": 86.48000000000734,
+    "q99": 143.72000000001427,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "weak",
+      "text": "R2 0.90, doubling 18.14 yr"
+     },
+     "variance": {
+      "grade": "weak",
+      "text": "1/var linear R2 0.97, pole 86.40 vs tmax 113, rho 0.90"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.97, zero at 90.38 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "fail",
+      "text": "99.9th pct 150 vs tmax 113"
+     },
+     "noise": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +11.2%, 99th pct +4.4%"
+     },
+     "gap": {
+      "grade": "weak",
+      "text": "gap ~ D0^0.66 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.38, 99th pct x1.40 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.69% of the z0 shift remains 8.65 after stopping; life gained per treated time -0.01",
+      "memory": 0.0068871723035136756,
+      "gain": -0.008222710453278883
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "fluct",
+    "label": "Fluctuating noise level (good/bad epochs)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "fluct"
+    },
+    "med": 84.63000000000639,
+    "q99": 101.95000000001525,
+    "tMax": 112.64999999999574,
+    "claims": {
+     "gompertz": {
+      "grade": "fail",
+      "text": "R2 0.73, doubling 5.22 yr"
+     },
+     "variance": {
+      "grade": "fail",
+      "text": "1/var linear R2 0.32, pole 109 vs tmax 113, rho 1.26"
+     },
+     "slowing": {
+      "grade": "weak",
+      "text": "R2 0.95, zero at 93.80 vs tmax 113"
+     },
+     "maxlife": {
+      "grade": "pass",
+      "text": "99.9th pct 112 vs tmax 113"
+     },
+     "noise": {
+      "grade": "fail",
+      "text": "D0 x0.5: median +10.0%, 99th pct +10.5%"
+     },
+     "gap": {
+      "grade": "weak",
+      "text": "gap ~ D0^0.57 (paper 1, SR 0.5)"
+     },
+     "damage": {
+      "grade": "pass",
+      "text": "theta x0.7: median x1.32, 99th pct x1.38 (ideal x1.43)"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "0.00% of the z0 shift remains 8.46 after stopping; life gained per treated time 0.00",
+      "memory": 4.657979487541344e-18,
+      "gain": 0
+     }
+    }
+   }
+  ],
+  "claimDefs": [
+   [
+    "gompertz",
+    "Mortality rises exponentially (Gompertz)"
+   ],
+   [
+    "variance",
+    "Variance of z0 diverges hyperbolically at tmax (rho = 1)"
+   ],
+   [
+    "slowing",
+    "Recovery rate falls linearly to zero at tmax"
+   ],
+   [
+    "maxlife",
+    "Finite maximum lifespan near tmax"
+   ],
+   [
+    "noise",
+    "Level 2: less noise raises median, not maximum"
+   ],
+   [
+    "gap",
+    "Mean-to-max gap is linear in D0"
+   ],
+   [
+    "damage",
+    "Level 3: slower damage stretches median and maximum"
+   ],
+   [
+    "level1",
+    "Level 1: z0 treatment effect is transient"
+   ]
+  ]
+ },
+ "unstable": {
+  "preset": "unstable",
+  "regime": "unstable",
+  "rows": [
+   {
+    "axis": "baseline",
+    "key": "paper",
+    "label": "Paper model (Eq. 1)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 12.199999999999829,
+    "q99": 43.280000000001166,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.02, plateau 0.13/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.23, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.11 vs median life 12.20 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +23.0%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "27.59% of the z0 shift remains 3.66 after stopping; life gained per treated time 0.21",
+      "memory": 0.2758654136776264,
+      "gain": 0.20671857923499065
+     }
+    }
+   },
+   {
+    "axis": "rep",
+    "key": "micro",
+    "label": "Micro: fast modes + discrete damage sites",
+    "variant": {
+     "rep": "micro",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 11.339999999999847,
+    "q99": 37.94000000000033,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.06, plateau 0.15/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.26, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.30 vs median life 11.34 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +21.0%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "58.18% of the z0 shift remains 3.40 after stopping; life gained per treated time 0.19",
+      "memory": 0.5817878845763264,
+      "gain": 0.19219576719576673
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "poisson",
+    "label": "Poisson jumps (per-individual Z)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "poisson",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 12.15999999999983,
+    "q99": 40.44000000000072,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.05, plateau 0.14/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.24, KS distance after rescaling 0.05"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.21 vs median life 12.16 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +22.7%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "75.10% of the z0 shift remains 3.65 after stopping; life gained per treated time 0.25",
+      "memory": 0.7510107083221997,
+      "gain": 0.25084703947368286
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "saturating",
+    "label": "Saturating (finite sites)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "saturating",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 12.059999999999832,
+    "q99": 43.94000000000127,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.01, plateau 0.12/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.23, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.41 vs median life 12.06 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +25.7%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "48.63% of the z0 shift remains 3.62 after stopping; life gained per treated time 0.20",
+      "memory": 0.4862842634642684,
+      "gain": 0.1994859038142637
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "accelerating",
+    "label": "Self-accelerating (damage begets damage)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "accelerating",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 12.239999999999828,
+    "q99": 42.320000000001016,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope -0.01, plateau 0.12/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.24, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.17 vs median life 12.24 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +22.2%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "73.02% of the z0 shift remains 3.67 after stopping; life gained per treated time 0.20",
+      "memory": 0.7302185801723475,
+      "gain": 0.2010212418300699
+     }
+    }
+   },
+   {
+    "axis": "damage",
+    "key": "feedback",
+    "label": "Stress feedback (rate rises with z0)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "feedback",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 12.079999999999831,
+    "q99": 40.04000000000066,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.06, plateau 0.14/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.22, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.13 vs median life 12.08 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +21.5%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "55.13% of the z0 shift remains 3.62 after stopping; life gained per treated time 0.23",
+      "memory": 0.5513106978261989,
+      "gain": 0.22589128035320638
+     }
+    }
+   },
+   {
+    "axis": "noise",
+    "key": "colored",
+    "label": "Coloured (OU, finite memory)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "colored",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 19.979999999999663,
+    "q99": 96.41999999999796,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.02, plateau 0.05/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.35, KS distance after rescaling 0.03"
+     },
+     "tacflat": {
+      "grade": "pass",
+      "text": "correlation time 318 vs median life 19.98 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +6.4%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "68.65% of the z0 shift remains 5.99 after stopping; life gained per treated time 0.47",
+      "memory": 0.6864648088054764,
+      "gain": 0.46583416750084805
+     }
+    }
+   },
+   {
+    "axis": "noise",
+    "key": "multiplicative",
+    "label": "Multiplicative (grows with |z0|)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "multiplicative",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 14.279999999999784,
+    "q99": 58.02000000000347,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.04, plateau 0.08/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.24, KS distance after rescaling 0.03"
+     },
+     "tacflat": {
+      "grade": "fail",
+      "text": "correlation time 4.57 vs median life 14.28 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +22.8%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "45.53% of the z0 shift remains 4.28 after stopping; life gained per treated time 0.24",
+      "memory": 0.45533400695346665,
+      "gain": 0.2390429505135329
+     }
+    }
+   },
+   {
+    "axis": "noise",
+    "key": "heavy",
+    "label": "Heavy-tailed (rare large shocks)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "heavy",
+     "shape": "quadratic",
+     "env": "constant"
+    },
+    "med": 12.499999999999822,
+    "q99": 42.180000000000994,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.04, plateau 0.13/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.25, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 7.19 vs median life 12.50 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +20.2%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "74.66% of the z0 shift remains 3.75 after stopping; life gained per treated time 0.20",
+      "memory": 0.7466411314180407,
+      "gain": 0.20290133333333746
+     }
+    }
+   },
+   {
+    "axis": "shape",
+    "key": "cubic",
+    "label": "Cubic g3 z^3 (symmetric, two-sided)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "cubic",
+     "env": "constant"
+    },
+    "med": 11.719999999999839,
+    "q99": 42.34000000000102,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.05, plateau 0.13/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.35, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.14 vs median life 11.72 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +24.1%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "65.75% of the z0 shift remains 3.52 after stopping; life gained per treated time 0.26",
+      "memory": 0.6575174949779548,
+      "gain": 0.26087599544938334
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "seasonal",
+    "label": "Periodic stress J0(t)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "seasonal"
+    },
+    "med": 12.219999999999828,
+    "q99": 43.26000000000116,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.06, plateau 0.13/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.25, KS distance after rescaling 0.03"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.31 vs median life 12.22 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +22.3%"
+     },
+     "level1": {
+      "grade": "weak",
+      "text": "17.33% of the z0 shift remains 3.67 after stopping; life gained per treated time 0.25",
+      "memory": 0.17331802882560854,
+      "gain": 0.24506546644844163
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "extrinsic",
+    "label": "Extrinsic age-independent mortality",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "extrinsic"
+    },
+    "med": 11.799999999999837,
+    "q99": 42.880000000001104,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.00, plateau 0.12/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.25, KS distance after rescaling 0.02"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.28 vs median life 11.80 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +24.4%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "47.53% of the z0 shift remains 3.54 after stopping; life gained per treated time 0.24",
+      "memory": 0.4753193116165692,
+      "gain": 0.2405960451977431
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "hetero",
+    "label": "Individual heterogeneity (eps0, theta)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "hetero"
+    },
+    "med": 12.019999999999833,
+    "q99": 44.740000000001395,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope -0.03, plateau 0.12/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.24, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "weak",
+      "text": "correlation time 6.34 vs median life 12.02 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +23.3%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "69.93% of the z0 shift remains 3.61 after stopping; life gained per treated time 0.22",
+      "memory": 0.699318458566199,
+      "gain": 0.22229617304492294
+     }
+    }
+   },
+   {
+    "axis": "env",
+    "key": "fluct",
+    "label": "Fluctuating noise level (good/bad epochs)",
+    "variant": {
+     "rep": "reduced",
+     "damage": "linear",
+     "noise": "white",
+     "shape": "quadratic",
+     "env": "fluct"
+    },
+    "med": 12.919999999999813,
+    "q99": 43.12000000000114,
+    "tMax": null,
+    "claims": {
+     "plateau": {
+      "grade": "pass",
+      "text": "late/early log-mortality slope 0.04, plateau 0.13/d"
+     },
+     "collapse": {
+      "grade": "pass",
+      "text": "|eps0| x0.6: mean x1.22, KS distance after rescaling 0.04"
+     },
+     "tacflat": {
+      "grade": "fail",
+      "text": "correlation time 5.57 vs median life 12.92 d"
+     },
+     "noiselog": {
+      "grade": "pass",
+      "text": "D0 x0.5: median +20.1%"
+     },
+     "level1": {
+      "grade": "pass",
+      "text": "60.16% of the z0 shift remains 3.88 after stopping; life gained per treated time 0.23",
+      "memory": 0.6016194044503583,
+      "gain": 0.22694014447883692
+     }
+    }
+   }
+  ],
+  "claimDefs": [
+   [
+    "plateau",
+    "Exponential rise, then late-life mortality plateau"
+   ],
+   [
+    "collapse",
+    "Survival curves collapse when time is scaled by mean lifespan"
+   ],
+   [
+    "tacflat",
+    "No recovery: autocorrelation outlasts the lifespan"
+   ],
+   [
+    "noiselog",
+    "Noise changes lifespan only logarithmically"
+   ],
+   [
+    "level1",
+    "Level 1: short z0 treatment has persistent effect"
+   ]
+  ]
+ }
+}

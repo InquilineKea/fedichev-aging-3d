@@ -1,0 +1,1521 @@
+A Minimal Model Explains Aging Regimes and
+Guides Intervention Strategies
+Jan Gruber 
+NUS
+Peter Fedichev 
+Gero
+Article
+Keywords:
+Posted Date: June 23rd, 2026
+DOI: https://doi.org/10.21203/rs.3.rs-9921219/v1
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.  
+Read Full License
+Additional Declarations: There is NO Competing Interest.
+
+
+=====PAGE=====
+
+A Minimal Model Explains Aging Regimes and Guides Intervention Strategies
+Peter Fedichev→
+GERO PTE. LTD., 133 Cecil Street #14-01 Keck Seng Tower, Singapore, 069535
+Jan Gruber†
+Healthy Longevity Translational Research Program,
+Yong Loo Lin School of Medicine, National University of Singapore, Singapore and
+Department of Biochemistry, Yong Loo Lin School of Medicine, National University of Singapore, Singapore
+Aging generates remarkably universal patterns across species, yet the mechanistic origin of this
+universality remains obscure. Here we show that aging dynamics in complex organisms under very
+general assumptions reduce to three emergent macroscopic variables: a slow resilience mode, a
+cumulative damage variable, and physiological noise. This minimal model reproduces core features
+of aging across species, including the exponential rise in mortality, increasing variability and slower
+recovery with age, late-life mortality plateaus in short-lived organisms, and a species-speciﬁc lifespan
+limit. The framework uniﬁes molecular, physiological, and demographic observations within a single
+quantitative theory and predicts that interventions e!ective in short-lived organisms may have only
+transient e!ects in long-lived species such as humans. It further yields a taxonomy of intervention
+strategies that distinguishes disease-speciﬁc therapies from approaches capable of shifting intrinsic
+lifespan limits.
+I.
+INTRODUCTION
+Aging remains one of biology’s deepest puzzles. Lifes-
+pans range over ﬁve orders of magnitude across species,
+yet demographic and physiological patterns collapse onto
+a surprisingly small set of universal forms. Mortality rises
+exponentially with age in accordance with the Gompertz
+law [1, 2]; physiological resilience declines and variability
+increases across tissues and molecular systems [3–5]; and
+even species with exceptionally long or short lives share
+these signatures [6–9]. This universality across taxa de-
+mands a theory of aging grounded in shared dynamical
+constraints rather than based on the particular biochem-
+istry of each species.
+Yet, despite these universal signatures, there is no con-
+sensus on the mechanisms that produce them. Hundreds
+of molecular theories, spanning oxidative stress, mito-
+chondrial decline, telomere erosion, stem-cell exhaustion,
+and proteostasis collapse [10], capture important aspects
+of aging but do not explain why such diverse molecu-
+lar insults produce similar population-level trajectories,
+or why many short-lived laboratory species exhibit late-
+life mortality deceleration and plateaus, whereas humans
+maintain a near-Gompertzian increase in mortality un-
+til extreme old age [11, 12]. This fragmentation leaves
+the ﬁeld rich in molecular detail but lacking a unifying
+dynamical framework that explains universal statistical
+patterns or guides translation across species.
+A unifying framework emerges from complex systems
+theory.
+When a system operates far from instability,
+most microscopic variables relax rapidly, and the sys-
+tem’s overall behavior reﬂects the interaction of many
+→Correspondence: peter.fedichev@gero.ai
+† Correspondence: bchjg@nus.edu.sg
+processes, making it highly complex and di!cult to
+model. As stability is gradually lost, however, a small
+number of variables begin to change more slowly and
+start to dominate the dynamics.
+Near instability and
+failure, the system’s behavior becomes e”ectively low-
+dimensional and largely insensitive to most microscopic
+details. This principle is well established in dynamical
+systems theory, where it is formalized mathematically
+through center-manifold reduction.
+As a consequence
+of this reduction, behavior near such stability bound-
+aries becomes much simpler and more amenable to anal-
+ysis and quantitative modeling. This reduction of com-
+plex dynamics to a few slow variables underlies the phe-
+nomenon of universality observed in many physical sys-
+tems.
+Universality means that microscopically distinct sys-
+tems exhibit identical large-scale behavior because their
+long-term trajectories become governed by only a small
+number of emergent variables [13].
+Aging displays clear signatures of this type of emer-
+gent simpliﬁcation. Evidence from molecular and phys-
+iological datasets indicates that longitudinal biomarker
+trajectories collapse onto a dominant axis, while loss of
+resilience and rising variability suggest the presence of a
+slow collective variable (often called a soft mode) control-
+ling organismal stability [14, 15].
+Here we derive a minimal quantitative framework that
+makes the observed universal regularities of aging ex-
+plicit.
+We show that the universal demographic and
+physiological signatures of aging naturally emerge in this
+model, reducing the apparent complexity of aging to
+three macroscopic variables:
+(i) a dynamic resilience
+mode (z0) describing the dominant stress-response mode;
+(ii) a cumulative entropic-damage variable (Z) that ag-
+gregates irreversible microscopic changes and grows ap-
+proximately linearly with age; and (iii) a physiological
+noise strength (D0) capturing stochastic ﬂuctuations.
+
+
+=====PAGE=====
+
+2
+Despite its simplicity, this three-variable system natu-
+rally reproduces Gompertzian mortality, late-life mortal-
+ity plateaus, variance broadening, and loss of resilience
+during aging. The model explains how linear damage ac-
+cumulation gives rise to exponential increases in mortal-
+ity during aging. It also predicts two distinct dynamical
+regimes, stable and unstable, determined by the intrinsic
+stability of regulatory networks early in life, with quali-
+tatively di”erent mortality trajectories and responses to
+intervention.
+This framework provides an explanation for why in-
+terventions that extend lifespan dramatically in short-
+lived species may behave di”erently in long-lived species
+such as humans. In dynamically unstable species (e.g.,
+C. elegans, ﬂies, mice), small perturbations to the dom-
+inant mode have persistent e”ects on aging trajectories,
+whereas in dynamically stable species such as humans,
+such perturbations are predicted to produce only tran-
+sient beneﬁts unless they alter the rate of entropic dam-
+age accumulation itself. The model thus implies a hierar-
+chy of intervention strategies: (i) modulation of dynam-
+ical responses (z0), (ii) suppression of stochastic ﬂuctua-
+tions (D0), and (iii) modiﬁcation of cumulative entropic
+damage accumulation (Z), of which only the last can ex-
+tend the species-typical maximum lifespan.
+By linking demographic laws, biomarker dynamics,
+and intervention e”ects, this minimal framework provides
+a uniﬁed, cross-species description of aging. Moreover,
+because Z represents the irreversible accumulation of mi-
+croscopic disorder, the model connects biological aging
+to the physics of entropy production and the arrow of
+time. In this framework, aging emerges as a macroscopic
+manifestation of increasing irreversibility: its pace can
+be modulated, but its direction is set by the fundamen-
+tal structure of complex living systems.
+II.
+AGING AS AN EMERGENT PHENOMENON
+Complex systems exhibit behavior that cannot be in-
+ferred from their microscopic constituents alone.
+As
+Philip W. Anderson famously put it, “more is di”er-
+ent” [13]: large interacting systems develop new vari-
+ables, new symmetries, and new e”ective laws. Thermo-
+dynamic quantities such as temperature or free energy
+are meaningful only after averaging over many micro-
+scopic degrees of freedom [16, 17]. Even the macroscopic
+arrow of time emerges from underlying reversible dynam-
+ics through the statistical growth of entropy [18, 19].
+These principles illustrate how hierarchical organization
+and coarse-graining can yield simple, low-dimensional de-
+scriptions of microscopically complex systems.
+Biological aging displays similar signatures of emer-
+gence.
+At the molecular level, processes such as so-
+matic mutations, chromatin remodeling, protein misfold-
+ing, metabolic by-products, and macromolecular dam-
+age are heterogeneous and often locally reversible. Their
+net e”ects can be treated as small, stochastic, and ap-
+proximately independent increments that are, on aver-
+age, detrimental in an initially adapted system. When
+aggregated over time, their collective e”ect becomes ef-
+fectively irreversible at the organismal level: physiolog-
+ical resilience declines, variance increases, and mortal-
+ity accelerates.
+Reversing such macroscopic trajecto-
+ries by individually correcting each molecular alteration
+would require implausibly detailed knowledge of an enor-
+mous number of stochastic changes together with pre-
+cise molecular control over their reversal. This disparity
+between individually reversible microscopic events and
+e”ectively irreversible macroscopic trajectories suggests
+that organismal aging cannot be understood solely from
+bottom-up molecular detail.
+Across organisms, the coarse-grained consequences of
+these diverse processes are strikingly similar. Yeast ac-
+cumulate extrachromosomal DNA circles [20]; mammals
+accumulate mutations, epimutations, and cross-links; ne-
+matodes show stochastic cellular attrition.
+Yet all ex-
+hibit the same macroscopic trends:
+exponential mor-
+tality increase, declining recovery rates, and broadening
+ﬂuctuations. This convergence suggests that aging, like
+other large-scale dynamical phenomena, is governed by
+a small number of emergent variables that mediate be-
+tween microscopic heterogeneity and organism-level be-
+havior. Formally, this kind of reduction is an example of
+universality: microscopically distinct systems exhibiting
+identical macroscopic dynamics when controlled by the
+same set of slow variables [21, 22].
+Recognizing aging as an emergent phenomenon clar-
+iﬁes the limitations of purely reductionist strategies. If
+long-term aging trajectories are governed by a small num-
+ber of slow collective variables that depend on the aggre-
+gate e”ects of many microscopic processes, then modify-
+ing any single molecular pathway or hallmark may have
+only limited inﬂuence on the overall dynamics. In this
+sense, resilience, frailty, and lifespan are properties of the
+organism as a whole, not of any single molecular pathway.
+A coherent theoretical framework must therefore iden-
+tify the collective variables that govern long-timescale
+dynamics and explain how microscopic processes feed
+into them.
+Framing aging as an emergent, universal
+phenomenon shifts the focus from cataloging hallmarks
+to uncovering the minimal set of variables that capture
+the universal statistical structure of aging and that ac-
+count for demographic patterns, biomarker trajectories,
+and cross-species di”erences. This emergent perspective
+provides the conceptual foundation for a quantitative,
+dynamical theory of aging.
+III.
+PROBLEM STATEMENT AND EMPIRICAL
+TARGETS
+Any quantitative theory of aging must account for a
+set of robust empirical regularities spanning molecular
+changes, physiology, and population demography. These
+patterns are strikingly conserved across species and im-
+
+
+=====PAGE=====
+
+3
+pose strict constraints on admissible mechanistic models.
+1.
+Exponential mortality acceleration. In con-
+trast to engineered systems, which typically fail with
+power-law hazard rates [23–25], biological organisms ex-
+hibit an exponential rise in mortality with age, consis-
+tent with the Gompertz law [1, 2]. Humans follow near-
+Gompertzian acceleration over most of the adult lifespan,
+with saturation only at extreme ages [26].
+Short-lived
+species deviate in characteristic ways: C. elegans and
+ﬂies show late-life mortality plateaus [12, 27], whereas
+the naked mole-rat exhibits negligible senescence despite
+clear molecular signatures of aging [8, 9].
+Any model
+must therefore explain both the near-universal Gompertz
+behavior and these species-speciﬁc deviations.
+2. Stochasticity and variance broadening. Ag-
+ing is intrinsically stochastic.
+Even genetically iden-
+tical individuals raised in controlled environments ex-
+hibit wide variation in lifespan [3]. Across taxa, phys-
+iological and molecular variability increases with age,
+and the rate at which variance grows scales inversely
+with species lifespan [4, 28].
+In humans, blood-based
+biomarkers show hyperbolic growth of variance with age,
+with an extrapolated divergence near the maximal hu-
+man lifespan [28]. At the molecular level, somatic mu-
+tations and methylation changes accumulate more slowly
+in longer-lived mammals [29, 30], yet epigenetic drift per-
+sists even in negligible-senescence species [31]. Analyses
+of DNA methylation clocks demonstrate that most age-
+predictive power arises from stochastic dispersion among
+individuals rather than from tightly deterministic trajec-
+tories [32, 33].
+3. Cross-species scaling laws. Longevity is embed-
+ded in robust cross-species scaling laws. Among mam-
+mals, lifespan and developmental timing scale with body
+mass according to quarter-power laws [34, 35].
+Con-
+versely, rates of molecular and physiological change, such
+as methylation drift, oxidative damage, and protein ag-
+gregation, scale inversely with lifespan [36–38].
+Taken
+together, these cross-species laws show that longer-lived
+species systematically slow damaging processes relative
+to developmental and turnover timescales, suggesting
+that aging is governed not by any single molecular mech-
+anism but by the balance between damage accumulation
+and organism-level stability.
+4. Low e!ective dimensionality. A key prediction
+of the analysis outlined above is that aging dynamics be-
+come dependent on a small number of slow collective vari-
+ables. This implies that trajectories of diverse molecular
+and physiological parameters will collapse onto a limited
+number of dominant patterns. Empirically, this is indeed
+what is observed. Despite the enormous molecular com-
+plexity of the underlying biology, aging trajectories are
+remarkably low-dimensional. Across methylation, tran-
+scriptomic, proteomic, and clinical datasets, most age-
+related variation collapses onto a dominant axis [39, 40].
+Key physiological metrics such as frailty indices [41], lung
+function [42], heart rate dynamics [43], and recovery after
+stress [44] decline by approximately 1% per year in hu-
+mans, consistent with control by a single slow dynamical
+process.
+High-dimensional molecular and physiological
+features similarly cohere into a small number of strongly
+correlated modules, again supporting the view that the
+aging process is governed by a small number of slow col-
+lective variables.
+Together, these empirical observations (exponential
+mortality, stochastic broadening, cross-species scaling,
+and low e”ective dimensionality) impose stringent and
+mutually reinforcing constraints. Any mechanistic model
+of aging must reproduce all four: they deﬁne the target
+phenomenology that any successful coarse-grained theory
+must capture.
+IV.
+COARSE-GRAINED VARIABLES AND THE
+MINIMAL MODEL
+Biological aging is a property of whole organisms, each
+of which can, in principle, be described by an enormous
+number of microscopic degrees of freedom. Here, we rep-
+resent this organismal state by a vector x = (x1, . . . , xN),
+where each xi denotes a molecular or physiological vari-
+able. Because evolutionary constraints couple these vari-
+ables into coordinated processes, most xi co-vary. As is
+standard in dynamical systems theory, such strongly cor-
+related dynamics can be re-expressed in terms of a small
+number of collective variables zω that capture the dom-
+inant correlated patterns of variation. Consistent with
+this expectation, principal-component analyses of diverse
+aging datasets indeed reveal a leading component that
+explains most age-related variance across molecular and
+physiological measurements [39, 40, 45].
+As discussed above, such dimensional reduction reﬂects
+a fundamental property of multiscale dynamical systems:
+when many microscopic variables are stable and return
+to baseline much faster than a few slow degrees of free-
+dom, the long-time dynamics of the system as a whole
+are e”ectively governed by those slow collective variables
+(modes).
+In dynamical systems theory this simpliﬁca-
+tion is formalized by center-manifold reduction: near a
+loss of stability, one such mode (denoted here as z0) dom-
+inates. In physical terms, z0 is the critical or soft mode,
+whose recovery rate approaches zero and whose ﬂuctua-
+tions therefore become large [46]. Biologically, it plays
+the role of a system-level resilience factor, capturing the
+organism’s response to stress.
+A second emergent variable arises from the aggre-
+gate e”ect of microscopic, largely irreversible transitions
+such as somatic mutations, epimutations, chromatin al-
+terations, molecular cross-links, macromolecular damage
+and other entropic lesions. Individually heterogeneous,
+these events share a key feature: over long timescales
+they accumulate additively. To obtain an e”ective de-
+scription of how such damage shapes the organism over
+time, we invoke a standard coarse-graining approach
+(Appendix A): brieﬂy, we ﬁrst average over many such
+small detrimental events and then appeal to the central
+
+
+=====PAGE=====
+
+4
+FIG. 1.
+Schematic of the minimal aging model.
+a) Microscopic to macroscopic transition.
+Rare microscopic
+molecular events (noise-activated transitions over regulatory barriers U act
+i
+) are occur rarely (the rates are slow Rit →1)
+and can be coarse-grained into a single entropic damage variable Z, which then accumulates linearly with time ( ˙Z = ω).
+b) Hierarchical Aggregation. Fast molecular switches are collective and aggregate into features that represent biological
+processes (modes or pathways). c) Loss of Dynamical Stability. The slowest organism-level mode z0 is near critical and is
+characterized by the shallowest basin in the free-energy landscape. Early in life, the system is stable (ε0 < 0), and restoring
+forces maintain homeostasis. As entropic damage Z accumulates, it erodes the potential barrier and shifts the system toward
+criticality (ε0 > 0), leading to chronic diseases and death. The dynamics are described by the Langevin equation, where f0
+represents physiological noise with strength D0.
+limit theorem, so that their combined e”ect can be rep-
+resented by a single macroscopic quantity, Z(t), repre-
+senting cumulative entropic damage.
+Unlike z0, which
+ﬂuctuates on physiological timescales, Z drifts slowly and
+encodes the net irreversible component of aging [39].
+Because the vast majority of microscopic degrees of
+freedom are stable and return to their baseline quickly
+after perturbation, they can be treated as e”ectively
+equilibrated and eliminated from the explicit dynam-
+ics through adiabatic elimination.
+Their inﬂuence on
+the slow variables therefore appears only through renor-
+malized coe!cients and weak nonlinear couplings, as
+in standard multiscale reduction arguments in dynam-
+ical systems theory [46].
+Under very general assump-
+tions (see Appendix A), the constraints of stability and
+timescale separation discussed above imply that, after
+coarse-graining, the long-timescale dynamics of the slow
+variables can be written as a low-dimensional stochastic
+di”erential (Langevin) equation of the form
+!
+˙z0 = →ω0(Z) z0 + g z2
+0 + εZ + J0 + f0,
+˙Z = ϑ,
+(1)
+where f0(t) is Gaussian white noise with strength D0,
+representing intrinsic and extrinsic ﬂuctuations that per-
+turb the resilience mode z0, and J0 is a constant drive
+term capturing the net e”ect of persistent stresses (for
+example, chronic dietary restriction or smoking) on z0.
+This two-dimensional stochastic system identiﬁes z0 (re-
+silience), Z (cumulative entropic damage), and D0 (noise
+strength) as the minimal macroscopic variables required
+to capture organism-level aging dynamics.
+Here, z0 is the dominant slow resilience mode that gov-
+erns recovery from perturbations but gradually loses sta-
+bility as cumulative entropic damage Z increases. Dam-
+age inﬂuences the dynamics of z0 in two complementary
+ways.
+First, it reduces the stability of the slow mode
+through the recovery rate
+ω0(Z) = ω0 →ε↑Z,
+with ε↑> 0, reﬂecting how accumulated microscopic
+alterations erode the restoring force around the youth-
+ful equilibrium. Second, through the additive term εZ,
+damage introduces a systematic drift in the slow mode,
+biasing trajectories away from the youthful ﬁxed point
+and toward destabilizing conﬁgurations.
+Both coe!-
+cients, ε and ε↑, arise from weak nonlinear couplings be-
+tween z0 and fast microscopic variables that have been
+eliminated during coarse-graining.
+The parameter ϑ denotes the coarse-grained rate
+at which irreversible microscopic transitions (damage
+events) accumulate into the state variable Z. Because
+such events are individually rare yet occur in large num-
+bers overall, their aggregate e”ect is additive and ap-
+
+
+=====PAGE=====
+
+5
+proximately constant on organismal timescales.
+Thus
+˙Z = ϑ
+↑
+Z(t) ↓ϑt provides a natural closure for
+the slow dynamics: it encodes, in a single parameter, the
+net rate of entropic damage production.
+This compact model encapsulates the coarse-graining
+approach and is fully derived in Appendix A. From it,
+two key consequences follow.
+First, coarse-graining a
+wide variety of microscopic insults into the single vari-
+able Z implies that organisms with di”erent microscopic
+damage patterns but the same Z are indistinguishable at
+the macroscopic level [39, 47]. Second, damage strongly
+modulates the resilience mode: by reducing its recovery
+rate and adding drift, even modest increases in Z can
+move the system from a stable regime toward criticality.
+Hence Z serves as a bona ﬁde macroscopic state variable
+of aging, integrating microscopic disorder into systemic
+loss of resilience and capturing the long-timescale pro-
+gression of aging at the organismal level.
+Although
+microscopic
+variables
+evolve
+on
+many
+timescales, this analysis implies that macroscopic aging
+is governed by the interactions of a single slow resilience
+mode z0, cumulative entropic damage Z, and stochastic
+physiological noise D0.
+V.
+AGING PHENOMENOLOGY
+Despite its simplicity, this framework reproduces the
+major empirical signatures of aging across species: re-
+silience loss, variance broadening, Gompertzian mortal-
+ity, and species-speciﬁc deviations. A key prediction is
+the existence of two distinct dynamical regimes, deter-
+mined by whether the critical mode begins life with posi-
+tive or negative stability. This dichotomy between stable
+and unstable regimes organizes the remarkable diversity
+of aging trajectories into a natural dynamical taxonomy.
+Stable vs. unstable regimes. In the stable regime,
+the critical mode has positive stability early in life (ω0 >
+0).
+Fluctuations of z0 remain bounded by restoring
+forces, and resilience is maintained for most of the lifes-
+pan.
+As entropic damage Z accumulates linearly, the
+recovery rate ω0(Z) = ω0 →ε↑Z declines until it reaches
+zero, at which point the system undergoes a saddle-node
+bifurcation. Because Z(t) ↓ϑt in long-lived mammals,
+the time at which the stability margin vanishes is approx-
+imately
+tmax ↔ω0
+ε↑ϑ ,
+so that the maximum lifespan tmax becomes an emergent
+quantity set jointly by the initial stability margin ω0, the
+sensitivity of resilience to damage ε↑, and the entropic
+damage production rate ϑ. Near tmax, the potential bar-
+rier conﬁning the system collapses, giving rise to hyper-
+bolic variance growth, critical slowing down, and even-
+tual divergence of the slow mode. Humans exemplify this
+behavior: mortality accelerates exponentially throughout
+adult life, such that the actuarial aging rate (mortality
+rate doubling rate) is proportional to the damage accu-
+mulation rate and inversely proportional to physiological
+noise.
+At the same time, molecular and physiological
+biomarkers display hyperbolic variance growth that ex-
+trapolates to a limit near the maximum human lifespan
+of 120 years [5, 39, 48]. Appendix A derives these fea-
+tures explicitly from the Kramers escape rate associated
+with the softening potential.
+In the unstable regime, the critical mode is unstable
+from birth (ω0(0) < 0): ﬂuctuations are ampliﬁed rather
+than suppressed, and e”ective stability arises only from
+nonlinear terms in the e”ective potential. Variance and
+mortality initially grow exponentially before entering a
+late-life plateau, as indeed observed in ﬂies, worms, and
+mice [12, 27, 49, 50]. Here the dominant timescale is set
+by the intrinsic instability ϖ = |ω0|, while noise, non-
+linearities, and damage enter only logarithmically (see
+Appendix B).
+In this regime, perturbations to z0 can permanently
+redirect trajectories, explaining why interventions in
+short-lived species often produce disproportionately large
+and persistent e”ects. The apparent Gompertz behavior
+can arise even in cohorts of unstable animals even in the
+absence of true aging dynamics. As shown in Fig. 2, ﬁnite
+cohort sampling at typical cohort sizes produces mortal-
+ity trajectories that are well described by a Gompertz
+law, even when the underlying process exhibits a late-life
+mortality plateau characteristic of unstable animals. In
+larger cohorts, mortality plateaus become apparent.
+For the unstable regime, the minimal model predicts a
+scaling collapse of survival curves: when time is rescaled
+by the mean lifespan of each condition, survival trajecto-
+ries for conditions with di”erent lifespans collapse onto a
+single curve. This predicted collapse has been observed
+empirically in C. elegans [49, 51] and reﬂects the dom-
+inance of the instability parameter ϖ in the unstable
+regime, where the e”ects of noise and nonlinearities enter
+only as logarithmic corrections.
+In practice, the boundary between the stable and un-
+stable regimes is not sharp. Organisms may begin life in
+the stable regime (ω0(Z = 0) > 0) and cross into instabil-
+ity as cumulative damage Z exceeds a critical threshold
+or as they pass speciﬁc life-history milestones. The re-
+verse trajectory is less evolutionarily plausible, since re-
+silience during development and reproduction is strongly
+selected.
+Comparative features.
+Table I summarizes the
+contrasting phenomenology of the two regimes.
+Sta-
+ble species possess substantial early-life resilience, a ﬁ-
+nite maximum lifespan, and a bifurcation-driven terminal
+phase of hyperbolic variance growth. Unstable species
+lack intrinsic resilience in a critical mode, exhibit expo-
+nential variance growth and late-life mortality plateaus,
+and have no intrinsic upper bound on lifespan; survival
+is limited by stochastic ﬂuctuations rather than a deter-
+ministic stability boundary. Detailed derivations appear
+in Appendix B.
+Dynamic predictions. The model also yields clear
+
+
+=====PAGE=====
+
+6
+A
+
+
+	
+
+
+
+
+$ 
+
+	
+
+
+
+
+"##
+ 
+"##
+"!
+ 
+B
+
+
+	
+
+
+
+
+%!
+(
+(
+(	
+(
+
+
+ ""% " %
+! $
+"#'
+!
+ ""%
+# "
+!
+ "&"!
+FIG. 2. Finite cohort sampling can produce apparent Gompertz behavior from a non-aging process. A) Survival
+trajectories for the full cohort (n = 100,000) and a subsampled cohort (n = 100).
+The median lifespan is ↑11 days.
+B) Corresponding per-day mortality estimates.
+The full cohort, generated from a non-aging unstable process, exhibits a
+characteristic late-life mortality plateau at m(t) ↓ϑ = 0.1. In contrast, the subsampled cohort yields discretized mortality
+estimates with a minimum observable rate of 1/N = 0.01. A Gompertz model ﬁtted to the subsampled cohort captures an
+approximately exponential increase in mortality, with an apparent mortality rate doubling time of ↑4.5 days. At this cohort
+size, the data are well described by a Gompertz law and could be misinterpreted as arising from aging (stable) animals, despite
+being sampled from a non-aging process. Resolving the late-life plateau requires substantially larger cohorts than are typically
+experimentally feasible.
+Feature
+Stable species
+Unstable species
+Leading aging signatures
+Damage accumulates linearly; critical mode
+variance diverges hyperbolically near maximum
+lifespan.
+Critical mode variance grows exponentially;
+late-life plateaus emerge from nonlinear
+saturation.
+Maximum lifespan
+Finite, set by initial stability margin and
+damage accumulation.
+No intrinsic maximum; lifespan limited by
+noise.
+Resilience
+Present early; gradually eroded; lost at
+bifurcation.
+Absent from birth; trajectories diverge without
+restoring forces.
+Mortality acceleration
+Gompertzian rise until terminal divergence.
+Exponential rise followed by late-life plateau.
+E!ects of interventions targeting z0
+Transient beneﬁts; e!ects dissipate after
+treatment ends.
+Persistent beneﬁts; short treatments can shift
+trajectories.
+TABLE I. Contrasting phenomenology of stable and unstable species in the minimal model.
+predictions for longitudinal dynamics and longitudinal
+biomarker trajectories. In stable species, the temporal
+autocorrelation function (TAC) of the resilience mode
+z0 decays with a characteristic timescale proportional to
+1/ω0(Z). As ω0(Z) decreases linearly with age, this cor-
+relation time - and hence systems recovery times after
+perturbations - lengthen proportionally, a hallmark of
+critical slowing down.
+Human data from blood biomarkers and physical ac-
+tivity are consistent with this linear increase in recov-
+ery times, with extrapolated divergence near the species-
+speciﬁc lifespan limit [5]. Intriguingly, individuals with
+exceedingly high TAC values, indicating markedly re-
+duced dynamical stability, appear increasingly frequently
+with age; their prevalence doubles roughly every eight
+years, matching the Gompertz doubling of the human
+mortality rate [52].
+By contrast, the model predicts that in unstable
+species, TACs will remain essentially ﬂat with age, re-
+ﬂecting the absence of a restoring force.
+Analysis of
+the Mouse Phenome Database conﬁrms this lack of age-
+dependent recovery, with minimal TAC decay over 14–28
+weeks [50], in contrast to a typical human TAC decay
+time of approximately four weeks at the age of 40 [5, 52].
+In summary, the minimal model organizes the pheno-
+typic diversity of aging into two dynamical regimes. Sta-
+ble species age through the slow erosion of resilience by
+linear damage accumulation, leading to a ﬁnite maximum
+lifespan. Unstable species lack intrinsic resilience and ex-
+hibit exponential dynamics with late-life plateaus. This
+dichotomy reconciles cross-species diversity with univer-
+sal macroscopic signatures and provides a coherent foun-
+dation for stability-based biomarkers and cross-species
+translation of interventions. These dynamical signatures
+provide universal markers of stability and o”er a theoreti-
+cal foundation for constructing resilience-based biomark-
+ers and clocks.
+
+
+=====PAGE=====
+
+7
+VI.
+AGING AND THE SECOND LAW
+The minimal model identiﬁes two complementary
+macroscopic variables: the slow resilience mode z0, which
+governs recovery and stress responses, and the cumula-
+tive entropic damage variable Z, which grows steadily
+with age. In long-lived, stable species, the progressive
+increase in Z is the dominant driver of aging dynamics.
+Its accumulation reduces the stability margin of the crit-
+ical mode, lengthens recovery times, broadens biomarker
+variance, and ultimately drives the loss of resilience at
+the species-speciﬁc lifespan limit.
+This reduction to a small set of macroscopic variables is
+a manifestation of a general feature of complex systems.
+Across physics and biology, long-timescale behavior is
+often governed by emergent collective modes that arise
+when microscopic details are coarse-grained. Universal-
+ity follows: microscopically distinct processes—oxidative
+lesions, chromatin drift, mitochondrial failure, stochas-
+tic epimutations—contribute not through their individ-
+ual trajectories but through their aggregate e”ects on
+resilience and entropy production. In this sense, aging is
+an emergent phenomenon: many heterogeneous molecu-
+lar insults collapse onto shared organism-level dynamics
+because only a few collective variables determine stability
+over the lifespan.
+Multiple observations support the interpretation that
+Z accumulates approximately linearly with age. Princi-
+pal component analyses of mammalian DNA methylation
+data reveal that age-related variance along leading com-
+ponents increases linearly across the lifespan [39, 48, 53].
+Single-cell analyses show that the CpG sites driving this
+trend ﬂuctuate largely independently, consistent with
+Poisson statistics for rare, additive events [47, 54]. Ir-
+reversible alterations such as somatic mutations, copy-
+number changes, structural variants, and chromatin dys-
+regulation also accumulate steadily in mammals [29]. To-
+gether, these data suggest that Z can be understood as a
+coarse-grained measure of conﬁgurational entropy or as
+a proxy for the irreversible information loss generated by
+microscopic disorder.
+Importantly,
+site-speciﬁc transition rates in DNA
+methylation and other molecular datasets are non-
+Gaussian and instead exhibit exponential-like tails [47,
+48]. This pattern is a hallmark of extreme-value statis-
+tics: the relevant microscopic transitions behave as ther-
+mally activated jumps over barriers whose heights follow
+a Gumbel distribution. In such regimes, dynamics are
+controlled not by typical events but by the highest barri-
+ers among many possibilities. This extreme-value struc-
+ture explains both the Poissonian kinetics of Z and why
+rare, consequential failures gradually destabilize physio-
+logical resilience [48].
+This interpretation connects aging naturally to the sec-
+ond law of thermodynamics.
+At the molecular scale,
+biochemical reactions are microscopically reversible, but
+at the level of the whole organism their collective e”ect
+is not: the number of accessible microstates grows with
+time, and Z tracks, in coarse-grained fashion, the result-
+ing increase in entropy [18, 19]. Undoing such dispersed
+microscopic changes would require restoring vast num-
+bers of molecular conﬁgurations, far beyond the scope
+of any known intervention strategy or biological process.
+Interventions such as heterochronic parabiosis illustrate
+this constraint: while young systemic environments can
+transiently restore resilience (z0), they do not reset the
+accumulated entropic burden encoded in Z [47].
+The entropic character of Z highlights the limits of ag-
+ing reversal. The dynamic resilience mode z0 can be mod-
+ulated and stochastic ﬂuctuations dampened, but in sta-
+ble species these e”ects are transient because ˙Z = ϑ con-
+tinues to drive the system toward the bifurcation where
+resilience collapses.
+Only interventions that alter the
+rate of irreversible microscopic change ϑ can, in prin-
+ciple, shift the maximum lifespan.
+Hallmarks-targeted
+therapies that leave ϑ unchanged may improve function
+transiently without altering the long-term trajectory.
+In this framework, aging is both a biological and ther-
+modynamic process: the macroscopic manifestation of
+continuous entropy production in a complex, open sys-
+tem. Identifying Z as the state variable that encodes ir-
+reversible change provides a natural explanation for uni-
+versality and a basis for identifying interventions capable
+of reshaping human longevity.
+VII.
+INTERVENTION STRATEGIES: THREE
+LEVELS OF CONTROL
+The three macroscopic variables (z0, Z, D0) deﬁne
+actionable levers for modifying aging dynamics. Their
+distinct dynamical roles imply that interventions tar-
+geting each produce qualitatively di”erent outcomes.
+This structure yields a natural taxonomy of intervention
+strategies across three levels (Table II).
+Level 1:
+Modulating dynamic responses (z0).
+These interventions alter the e”ective forces acting on the
+critical mode, modifying resilience and stress-response
+pathways without directly addressing irreversible dam-
+age.
+Examples include many commonly studied life-
+extending interventions, such as senolytics, telomerase
+activation, mTOR inhibition, metabolic modulation, and
+anti-inﬂammatory approaches—strategies that inﬂuence
+the dynamic “hallmarks of aging” associated with z0 by
+changing the drive term J0. In unstable species, where
+survival is tightly controlled by the dynamics of z0, such
+interventions can produce large and persistent lifespan in-
+creases. In stable species such as humans, however, their
+e”ects are intrinsically transient: modulating z0 shifts re-
+silience while treatment continues, but as long as ˙Z = ϑ
+the recovery rate ω0(Z) continues to decline and the sys-
+tem is driven back toward the bifurcation. Thus Level 1
+interventions are predominantly therapeutic or disease-
+speciﬁc rather than fundamentally longevity-extending.
+Level 2:
+Reducing physiological noise (D0).
+These strategies dampen stochastic ﬂuctuations, reduc-
+
+
+=====PAGE=====
+
+8
+A
+
+	
+
+
+
+	
+
+
+	
+
+
+	
+
+
+
+
+
+
+	
+
+
+
+
+	
+
+
+	
+B
+
+	
+
+
+
+	
+
+
+	
+
+
+	
+
+
+
+
+
+
+	
+	
+
+
+
+
+
+
+FIG. 3. Distinct survival signatures of interventions targeting noise and damage accumulation in a dynamical
+model of aging. Survival curves generated from a minimal stochastic model in which aging arises from progressive loss of
+stability of a homeostatic state z0 followed by rapid failure after entry into an unstable regime. A) E!ect of varying noise power
+(D0) at ﬁxed damage accumulation rate (ω = 1). Increasing D0 accelerates stochastic escape from the metastable state, leading
+to earlier mortality and a reshaping (“ﬂattening”) of the survival curve. Reducing D0 delays early escape and compresses
+variability, increasing median lifespan with limited impact on maximum lifespan, which remains constrained by the underlying
+loss of stability at the maximum lifespan tmax. This produces the classical ”squaring” of the survival curve. B) E!ect of varying
+damage accumulation rate (ω) at ﬁxed noise power (D0 = 1). Changes in ω primarily stretch survival curves along the time
+axis, reﬂecting di!erences in the rate of stability loss. Reducing ω delays the approach to instability and produces substantial
+increases in both median and maximum lifespan. In both panels, the black curve denotes the reference condition (D0 = 1,
+ω = 1). After escaping the metastable basin, individuals enter a terminal unstable phase governed by intrinsic dynamical
+divergence.
+ing the probability of noise-driven excursions into high-
+risk states and narrowing the distribution of biological
+aging trajectories. Demographically, such interventions
+“square” survival curves and compress morbidity: they
+raise average lifespan by delaying random transitions out
+of the resilience basin, without altering the long-term
+drift generated by Z (Fig. 3A). In stable species, D0
+controls the di”erence between the mean and the maxi-
+mum lifespan (70–80 years vs. approximately 120 years
+in humans [5]) and hence reducing D0, in principle, could
+add decades of healthy life by suppressing noise-driven
+escape from the resilience basin. There is no evidence
+that the noise level D0 a”ects the rate of aging in mam-
+mals [48, 55], so the maximum lifespan may remain ﬁxed
+because the stability boundary is set by ω0(Z), not by
+noise.
+Level 3:
+Slowing or reversing damage accu-
+mulation (Z).
+Only strategies that alter the trajec-
+tory of Z—or equivalently reduce the entropic produc-
+tion rate ϑ — can, in principle, produce large e”ects on
+lifespan while simultaneously intercepting functional de-
+cline. By decreasing the rate at which irreversible mi-
+croscopic transitions accumulate, Level 3 interventions
+shift the point at which ω0(Z) reaches zero, increasing
+both mean and maximum lifespan (Fig. 3B). Concep-
+tual approaches include molecular repair of irreversible
+lesions, enhanced clearance of damaged macromolecules,
+genome and epigenome correction, organelle or cell re-
+placement, and rejuvenative tissue engineering.
+How-
+ever, these strategies must confront the challenge that Z
+reﬂects dispersed, heterogeneous, information-losing mi-
+croscopic events, so its accumulation is more likely to be
+slowed than fully reversed.
+Together, these three intervention levels mirror the
+structure of the minimal model: modulating z0 changes
+short-term dynamics, reducing D0 improves stability by
+lowering the level of ﬂuctuations required for pathologi-
+cal transitions, and altering Z is required to modify the
+intrinsic limits of longevity.
+This structure yields distinct and testable survival sig-
+natures for di”erent classes of interventions. As shown
+in Fig. 3, interventions targeting stochastic ﬂuctuations
+reshape (or “square”) survival trajectories, substantially
+a”ecting median lifespan with limited impact on max-
+imum lifespan, whereas those targeting damage accu-
+mulation primarily stretch trajectories along the time
+axis, producing substantial changes in both median and
+maximum lifespan. This hierarchy provides a theoreti-
+cal framework for evaluating existing therapies and for
+designing strategies capable of changing the aging tra-
+jectory in long-lived species.
+VIII.
+DISCUSSION
+The minimal framework developed here shows how
+molecular diversity can be coarse-grained into a small
+number of organism-level degrees of freedom (z0, Z, and
+D0), and how heterogeneous lesions, including oxida-
+tive stress, mitochondrial dysfunction, chromatin drift,
+epimutations, and cross-linking, can nonetheless give rise
+to common aging trajectories.
+A key takeaway of this work is that our minimal
+model reproduces core features of biological aging, in-
+
+
+=====PAGE=====
+
+9
+Property
+Level 1 (Dynamic modulation)
+Level 2 (Noise reduction)
+Level 3 (Damage control)
+Primary target
+z0 (resilience mode):
+modulation of dynamic
+responses and stability forces.
+D0 (noise strength):
+suppression of stochastic
+ﬂuctuations.
+Z and ω (entropic damage):
+slowing or reversing irreversible
+change.
+Mechanistic action
+Alters regulatory pathways,
+improves stress responses;
+changes J0, g, or e!ective
+couplings.
+Reduces noise-driven excursions
+out of resilience basin; stabilizes
+trajectories.
+Reduces the production of
+entropic damage (ω) or removes
+irreversible lesions.
+E!ect on diseases
+Therapeutic and disease-speciﬁc;
+strong in unstable species,
+transient in stable species.
+Broad, prophylactic; delays
+onset of age-related diseases by
+stabilizing dynamics.
+Broad, prophylactic; shifts entire
+aging trajectory and reduces
+age-related disease burden.
+E!ect on functional decline
+Improves short-term function;
+e!ects vanish after treatment
+stops.
+No strong e!ect on decline in
+mammals; compresses morbidity.
+Fundamentally slows or reverses
+functional deterioration.
+Expected lifespan impact
+Moderate; transient gains
+(limited by continued Z
+accumulation).
+Large extension of average
+lifespan; maximum lifespan
+unchanged.
+Large extension of both mean
+and maximum lifespan; only
+class that shifts species limit.
+Examples
+Senolytics, mTOR inhibition,
+anti-inﬂammatory strategies,
+metabolic modulators.
+Enhanced proteostasis, improved
+homeostatic control, circadian
+stabilization, systemic noise
+suppression.
+Molecular repair, genome and
+epigenome correction,
+organelle/cell replacement,
+rejuvenative tissue engineering.
+TABLE II. Comparison of three classes of interventions in the minimal model.
+Levels correspond to distinct macroscopic
+variables controlling aging dynamics.
+cluding Gompertzian mortality, resilience loss, and hy-
+perbolic variance broadening, not through ﬁne-tuning
+but as generic emergent behaviors of high-dimensional
+regulatory systems. To arrive at this conclusion, we as-
+sume only that aging involves a gradual erosion of stabil-
+ity around a homeostatic setpoint, and that the system
+is not protected by special symmetries, discontinuous re-
+sets, or ﬁnely tuned parameters designed to elicit di”er-
+ent behavior. Under these broad, biologically plausible
+conditions, the long-term dynamics are dominated by a
+slow resilience mode that undergoes a bifurcation, yield-
+ing universal aging patterns across species. While micro-
+scopic drivers (for example, mutations, epimutations, or
+macromolecular damage) may vary, knowledge of their
+speciﬁc identity and e”ects is not required:
+they can
+be coarse-grained into an e”ective entropic damage vari-
+able Z, explaining why diverse insults produce similar
+systemic trajectories.
+This framework not only uniﬁes
+molecular, physiological, and demographic observations
+but also provides a practical tool for measuring aging
+and for prioritizing interventions, ranging from transient
+resilience boosts (targeting z0) to strategies that could, in
+principle, extend species-typical lifespan by slowing the
+accumulation of Z.
+Entropic damage as a unifying concept.
+Irre-
+versible or e”ectively irreversible molecular events accu-
+mulate linearly and renormalize the dynamics of slow
+physiological modes. This aggregated inﬂuence is cap-
+tured by the entropic variable Z, which represents con-
+ﬁgurational information loss.
+Processes that are more
+reversible on biological timescales contribute mainly to
+changes in z0 (dynamic responses) rather than to Z. This
+mapping extends and quantiﬁes the “deleteriome” con-
+cept [56], explaining why so many hallmarks of aging
+produce convergent organismal outcomes: their e”ects
+funnel through the same emergent variables.
+Reconciling many theories of aging. By showing
+that stochastic microscopic events progressively renor-
+malize slow macroscopic dynamics, the model clariﬁes
+why hundreds of theories of aging [10] have accumulated
+without consensus. Each mechanism contributes to Z or
+modulates z0, but the long-timescale behavior is insensi-
+tive to microscopic speciﬁcs. Universality arises because
+many microscopic processes with individually small phe-
+notypic e”ects combine into a few slow, damage-sensitive
+collective modes.
+This perspective reframes classical ideas.
+The Free
+Radical/Mitochondrial theories of aging [57, 58] captured
+important contributors to Z but failed to account for
+universal late-life trajectories because they focused on a
+subset of microscopic processes. Similarly, modern epige-
+netic clocks [59–61] function primarily as readouts of the
+coupled dynamics of Z and z0, not as “clocks” of speciﬁc
+molecular pathways
+The model also resolves longstanding puzzles in com-
+parative gerontology. It explains why mortality trajecto-
+ries of ﬂies and nematodes plateau while those of humans
+diverge; why biomarker variance scales with lifespan; and
+why interventions that appear persistent in short-lived
+species may fail to persist in humans. It also clariﬁes the
+limits of hallmarks-focused therapies: in stable species,
+modifying dynamic responses alters z0 only transiently,
+whereas meaningful extension of lifespan requires reduc-
+ing the accumulation rate of entropic damage Z.
+Connection
+to
+classical
+models
+and
+statis-
+tical
+physics.
+The
+framework
+generalizes
+the
+Strehler–Mildvan
+theory
+[62],
+identifying
+Z
+with
+Strehler’s “vitality deﬁcit,” z0 with the system’s slow re-
+covery coordinate, and D0 with an e”ective noise tem-
+perature. The renormalization-style coarse-graining and
+
+
+=====PAGE=====
+
+10
+Kramers escape analysis show that this separation be-
+tween a largely universal damage trajectory Z(t) and a
+population-speciﬁc noise level D0 is a generic outcome in
+high-dimensional regulatory systems, providing a mech-
+anistic foundation for the Strehler–Mildvan regularities
+and clarifying why they are expected to hold across pop-
+ulations.
+In particular, the empirical independence of
+the damage accumulation rate from the noise factor can
+explain why Strehler-Mildvan correlation holds so well
+across di”erent conditions [48].
+The proposed model shares structural features with
+the saturating-removal (SR) framework [15, 63, 64]: both
+reduce aging to a low-dimensional stochastic system, de-
+rive Gompertzian mortality from ﬁrst-passage dynamics,
+predict an actuarial aging rate and maximum lifespan
+proportional and inversely proportional to the damage-
+accumulation rate, and identify physiological noise as
+the determinant of the mean-maximum lifespan gap.
+SR identiﬁes its key variables with a speciﬁc molecular
+phenotype driven by Hill-type production and clearance
+kinetics.
+Ours is phenomenological, describing emer-
+gent collective modes that arise universally from center-
+manifold reduction of high-dimensional regulatory dy-
+namics.
+This modeling choice yields sharp empirical di”erences.
+Because our framework rests on a genuine loss of dynami-
+cal stability rather than smooth kinetic saturation, it pre-
+dicts a true bifurcation at a species-speciﬁc tmax and par-
+titions species into stable and unstable regimes based on
+the sign of the initial stability margin. Both frameworks
+predict a ﬁnite-age pole at which the mean and variance
+of the aging state variables diverge, but they di”er in the
+power-law structure of the divergence: var ↗(tmax →t)ε
+with ϱ = 1 in our model and ϱ = 2 in SR [64]. Human
+data across scales of organismal organization, from com-
+plete blood counts and physical activity to DNA methy-
+lation components, show a linear decline in the inverse
+variance of leading aging indicators, with a common ex-
+trapolated intercept near 120 years [5, 39], matching our
+prediction. We also predict a mean–maximum lifespan
+gap linearly proportional to the noise amplitude, whereas
+SR predicts a milder square-root dependence. The lin-
+ear scaling was recently conﬁrmed in a study of 99 sled
+dogs, where mean lifespan declined linearly across co-
+horts stratiﬁed by phenotypic noise and extrapolated to
+a structural limit near the maximum lifespan of 15.5
+years [55]. SR can be extended with additional param-
+eters to ﬁt any of these observations individually; only
+our framework predicts them jointly as consequences of
+center-manifold structure without parameter tuning.
+In unstable species, long autocorrelation times allow
+transient perturbations to produce persistent trajectory
+shifts, as observed in mice in experiments with para-
+biosis [47] and rapamycin [50]. In stable species, short
+autocorrelation times render intervention e”ects tran-
+sient, even when the same interventions extend lifespan
+in short-lived models: smoking cessation in humans [5]
+and lamivudine treatment in dogs [55] produce reversible
+biomarker shifts without altering the underlying damage
+trajectory. SR does not naturally partition species into
+dynamical regimes with qualitatively di”erent interven-
+tion responses.
+Maybe most importantly, SR motivates a search for
+the dominant molecular driver of aging; our framework
+identiﬁes measurable dynamical signatures, such as auto-
+correlation, variance divergence, reversion kinetics, that
+quantify biological age and intervention e”ects without
+committing to a molecular substrate. Mapping aging tra-
+jectories onto solutions of a weakly nonlinear dynamical
+system involving a handful of variables allows the key
+aging signatures – both dynamic and entropic – to be re-
+covered from principal component analysis of mammalian
+methylation data [39, 47], or from structural variational
+autoencoders trained on longitudinal canine blood chem-
+istry [55], opening a path to an extended set of aging
+biomarkers beyond a single biological age measure.
+Renormalized parameters and the translational
+gap. A key implication is that the parameters appearing
+in the e”ective long-timescale equations (ω0, ε, ε↑, and
+ϑ) are renormalized quantities. They are not the “bare”
+(that is, directly measurable microscopic) molecular pa-
+rameters that would be measurable in short-duration lab-
+oratory experiments but emergent coe!cients incorpo-
+rating the cumulative inﬂuence of fast microscopic pro-
+cesses. This conceptual di”erence helps explain why in-
+terventions that are e”ective in short-lived models may
+fail to translate to humans: manipulating bare molec-
+ular pathways does not guarantee a favorable shift in
+the renormalized long-timescale dynamics. Bridging this
+gap will require constructing models of health and aging
+directly from longitudinal, real-world physiological and
+clinical data, where the relevant e”ective parameters nat-
+urally manifest at the scale of years to decades.
+Frailty as a macroscopic expression of declining
+stability. Our framework also recasts the geriatrics no-
+tion of frailty. Traditionally conceptualized as an aggre-
+gate index of disease burden or deﬁcits, frailty here maps
+naturally onto the loss of stability of the slow mode z0
+and the rising irreversibility encoded in Z. The nonlinear
+increase in the variance of frailty indices, the divergence
+of recovery times, and late-life instability all follow from
+the erosion of ω0(Z). As ω0(Z) approaches zero, increas-
+ing frailty is the macroscopic manifestation of proximity
+to a stability boundary, consistent with empirical obser-
+vations that recovery from perturbations slows and vari-
+ability increases decades prior to overt disease.
+Negligible senescence as edge case Species with
+negligible demographic senescence, such as the naked
+mole-rat, provide an important boundary condition.
+These organisms exhibit clear molecular aging, with sig-
+natures including epigenetic drift and entropy accumula-
+tion, consistent with increasing Z, yet show little or no
+Gompertzian acceleration of mortality [65, 66]. Within
+our framework, this implies either exceptionally weak
+coupling between Z and z0 (small ε↑, which appears bio-
+logically unlikely), or an unusually low baseline noise am-
+
+
+=====PAGE=====
+
+11
+plitude D0 which would delay the onset of age-dependent
+mortality until very late life.
+These two possibilities
+are experimentally distinguishable through longitudinal
+measurements of resilience and variability.
+Resolving the paradox of late-life lifespan dou-
+bling in unstable animals A particularly sharp test of
+our framework comes from late-life auxin-induced DAF-2
+degradation experiments in C. elegans. Remarkably, in-
+tervention at day 21, after more than 75% of the popula-
+tion had already died, was still able to double the remain-
+ing lifespan and reached the same maximal extension
+achievable with early-life knockdown. This occurs despite
+the persistence of many senescent pathologies [67, 68].
+Such state-dependent but age-independent intervention
+e”ects arise naturally from the Markov structure of our
+model in the unstable regime, but are di!cult, if not
+impossible, to explain within traditional damage accu-
+mulation frameworks and are also di!cult to reconcile
+with SR, where aging remains explicitly time-dependent
+through the production term and single-variable damage
+kinetics.
+Why aging may resist reversal. Finally, embed-
+ding aging within the second law highlights the di!culty
+of reversing long-term trajectories. While dynamic re-
+sponses (z0) can be modulated and noise (D0) reduced, Z
+represents entropy growth: collectively irreversible con-
+ﬁgurational changes that deﬁne the arrow of aging. This
+constraint clariﬁes why many interventions produce only
+transient beneﬁts and suggests that only strategies that
+alter the trajectory of Z, such as reducing ϑ or remov-
+ing entropic load, would be able to fundamentally change
+maximum lifespan.
+In summary, aging emerges from the collective imprint
+of stochastic microscopic events on a few slow macro-
+scopic variables. By reducing these dynamics to z0, Z,
+and D0, the framework provides a mechanistic bridge
+between molecular biology, physiology, demography, and
+clinical geriatrics, o”ering both conceptual clarity and
+translational guidance.
+IX.
+CONCLUSION
+Aging arises from the interplay of three emergent
+macroscopic variables: a dynamic resilience mode (z0),
+cumulative entropic damage (Z), and physiological noise
+(D0). These variables condense diverse molecular pro-
+cesses into universal organism-level trajectories.
+The
+framework explains why aging is mechanistically het-
+erogeneous yet demographically universal, why transla-
+tion from short-lived models is di!cult, and why only
+interventions that alter the trajectory of Z can mod-
+ify maximum lifespan.
+By grounding aging in prin-
+ciples of emergence, universality, and entropy growth,
+this model provides quantitative foundations for next-
+generation biomarkers, translational strategies, and ther-
+apeutic design.
+By reducing aging to a small set of measurable vari-
+ables, the model provides a unifying language for theory,
+a roadmap for translational e”orts, and a benchmark for
+distinguishing transient improvements from interventions
+that can fundamentally reshape human longevity.
+ACKNOWLEDGMENTS
+We thank Pasquale Di Cesare for valuable discussions
+that helped sharpen both the conceptual framing and the
+manuscript. We are grateful to Vadim Gladyshev for con-
+structive feedback on earlier drafts, including insights on
+negligible senescence and the role of damage reversibility.
+We also thank Uri Alon for sharing his complementary
+theoretical perspective on universal patterns of aging and
+disease incidence. Finally, we are grateful to Matt Kae-
+berlein for his critical reading of the manuscript and for
+his insightful feedback. Their input reﬂects the collabo-
+rative spirit that made this work possible.
+Author Contributions: P.F. conceived the theoret-
+ical framework, initiated the study, and developed the
+core model. P.F. and J.G. further developed the model,
+performed simulations and analysis, interpreted the re-
+sults, and wrote the manuscript.
+Funding: This work was conducted as part of the
+authors’ regular academic and professional activities at
+their respective institutions and received no speciﬁc ex-
+ternal funding.
+Competing interests: P.F. is co-founder and CEO
+of Gero.ai, a company developing therapeutics targeting
+aging and chronic diseases.
+J.G. is a!liated with the
+National University of Singapore.
+Data and materials availability: All data used are
+from published sources cited in the text.
+[1] B. Gompertz, Philosophical Transactions of the Royal
+Society of London 115, 513 (1825).
+[2] W. M. Makeham, Journal of the Institute of Actuaries
+13, 325 (1860).
+[3] L. A. Herndon et al., Nature 419, 808 (2002).
+[4] N. Stroustrup et al., Nature 530, 103 (2016).
+[5] T. V. Pyrkov, K. Avchaciov, A. E. Tarkhov, L. I. Men-
+shikov, A. V. Gudkov, and P. O. Fedichev, Nature com-
+munications 12, 2765 (2021).
+[6] O. R. Jones, A. Scheuerlein, R. Salguero-G´omez, C. G.
+Camarda, R. Schaible, B. B. Casper, J. P. Dahlgren,
+J. Ehrl´en, M. B. Garc´ıa, E. S. Menges, et al., Nature
+505, 169 (2014).
+[7] C. E. Finch, Gerontology 55, 307 (2009).
+[8] J. G. Ruby, M. Smith, and R. Bu!enstein, eLife 7, e31157
+(2018).
+[9] R. Bu!enstein, Journal of Comparative Physiology B
+178, 439 (2008).
+
+
+=====PAGE=====
+
+12
+[10] Z. A. Medvedev, Biological Reviews 65, 375 (1990).
+[11] T. B. L. Kirkwood and S. N. Austad, Nature 408, 233
+(2000).
+[12] J. W. Vaupel, J. R. Carey, K. Christensen, et al., Science
+280, 855 (1998).
+[13] P. W. Anderson, Science 177, 393 (1972).
+[14] D. Podolskiy, I. Molodtcov, A. Zenin, V. Kogan, L. I.
+Menshikov, V. N. Gladyshev, R. J. S. Reis, and P. O.
+Fedichev, arXiv preprint arXiv:1502.04307 (2015).
+[15] U. Alon, Systems Medicine: Physiological Circuits and
+the Dynamics of Disease (Chapman & Hall/CRC, New
+York, 2023).
+[16] H. B. Callen, Thermodynamics and an Introduction to
+Thermostatistics, 2nd ed. (Wiley, New York, 1985).
+[17] A. I. Khinchin, Mathematical Foundations of Statistical
+Mechanics (Dover Publications, New York, 1949).
+[18] J. L. Lebowitz, Physics Today 46, 32 (1993).
+[19] H. Price, Time’s Arrow and Archimedes’ Point:
+New
+Directions for the Physics of Time (Oxford University
+Press, New York, 1996).
+[20] D. A. Sinclair and L. Guarente, Cell 91, 1033 (1997).
+[21] K. G. Wilson, Physical Review B 4, 3184 (1971).
+[22] N. Goldenfeld, Lectures on Phase Transitions and the
+Renormalization Group (Addison-Wesley, Reading, MA,
+1992).
+[23] R. E. Barlow and F. Proschan, Mathematical Theory of
+Reliability (Wiley, 1965).
+[24] W. Q. Meeker and L. A. Escobar, Statistical Methods for
+Reliability Data (Wiley, 1998).
+[25] L. A. Gavrilov and N. S. Gavrilova, Journal of Theoreti-
+cal Biology 213, 527 (2001).
+[26] N. S. Gavrilova and L. A. Gavrilov, Journals of Gerontol-
+ogy Series A: Biomedical Sciences and Medical Sciences
+70, 1 (2015).
+[27] J. R. Carey and P. Liedo, Science 258, 457 (1992).
+[28] T. Pyrkov et al., Nature Communications 12, 2765
+(2021).
+[29] A. Cagan, A. Baez-Ortega, N. Brzozowska, F. Abas-
+cal, T. H. H. Coorens, M. A. Sanders, A. R. J. Law-
+son, L. M. R. Harvey, S. Bhosle, D. Jones, R. E. Al-
+cantara, T. M. Butler, Y. Hooks, K. Roberts, E. Ander-
+son, S. Lunn, E. Flach, S. Spiro, I. Januszczak, E. Wrig-
+gled, J. Nicholson, E. Buchalter, F. Maura, A. Degasperi,
+M. D. Covino, A. Degasperi, X. Zou, H. Davies, J. Lee,
+M. R. Stratton, I. Martincorena, J. M. C. Tubio, P. J.
+Campbell, D. R. Fitzpatrick, and Z. Consortium, Nature
+604, 517 (2022).
+[30] B. Mayne, O. Berry, and S. Jarman, Nature Aging 3,
+1697 (2023).
+[31] D. A. Petkovich et al., Nature Communications 8, 1
+(2017).
+[32] D. H. Meyer and B. Schumacher, Nature Aging 4, 871
+(2024).
+[33] H. Tong, V. B. Dwaraka, Q. Chen, Q. Luo, J. A. Lasky-
+Su, R. Smith, and A. E. Teschendor!, Nature Aging 4,
+886 (2024).
+[34] J. R. Speakman, Journal of Experimental Biology 208,
+1717 (2005).
+[35] G. B. West, J. H. Brown, and B. J. Enquist, Nature 413,
+628 (2001).
+[36] H. H. Ku et al., Proceedings of the National Academy of
+Sciences USA 90, 915 (1993).
+[37] G. Barja, Trends in Neurosciences 23, 454 (2000).
+[38] X. Tian et al., Science 380, eabn9235 (2023).
+[39] A. E. Tarkhov, K. A. Denisov, and P. O. Fedichev, Ag-
+ingBio 2, e20240031 (2024).
+[40] S. Fong, K. Pabis, D. Latumalea, N. Dugersuren, M. Un-
+fried, N. Tolwinski, B. Kennedy, and J. Gruber, Nature
+Aging 4, 1137 (2024).
+[41] A. B. Mitnitski et al., ScientiﬁcWorldJournal 1, 323
+(2001).
+[42] R. J. Knudson et al., American Review of Respiratory
+Disease 127, 725 (1983).
+[43] H. Tanaka et al., Journal of the American College of Car-
+diology 37, 153 (2001).
+[44] E. Hadley et al., Journals of Gerontology: Series A 72,
+980 (2017).
+[45] S. Horvath, Genome biology 14, 3156 (2013).
+[46] A. Hutt and H. Haken, Synergetics (Springer, 2020).
+[47] K. Perevoshchikova and P. O. Fedichev, bioRxiv , 2024
+(2024).
+[48] K. A. Denisov, J. Gruber, and P. O. Fedichev, bioRxiv ,
+2024 (2024).
+[49] N. Stroustrup, W. E. Anthony, Z. M. Nash, V. Gowda,
+A.
+Gomez,
+I.
+F.
+L´opez-Moyado,
+J.
+Apfeld,
+and
+W. Fontana, Nature 530, 103 (2016).
+[50] K. Avchaciov, M. P. Antoch, E. L. Andrianova, A. E.
+Tarkhov, L. I. Menshikov, O. Burmistrova, A. V. Gud-
+kov, and P. O. Fedichev, Nature Communications 13,
+6529 (2022).
+[51] A. E. Tarkhov, R. Alla, S. Ayyadevara, M. Pyatnit-
+skiy, L. I. Menshikov, R. J. Shmookler Reis, and P. O.
+Fedichev, Scientiﬁc Reports 9, 7368 (2019).
+[52] T. V. Pyrkov, I. S. Sokolov, and P. O. Fedichev, Aging
+(Albany NY) 13, 7900 (2021).
+[53] A. Haghani, C. Z. Li, T. R. Robeck, J. Zhang, A. T.
+Lu, J. Ablaeva, V. A. Acosta-Rodr´ıguez, D. M. Adams,
+A. N. Alagaili, J. Almunia, et al., Science 381, eabq5693
+(2023).
+[54] M. J. Bonder, S. J. Clark, F. Krueger, S. Luo, J. A.
+de Sousa, A. M. Hashtroud, T. M. Stubbs, A.-K. Stark,
+S. Rulands, O. Stegle, et al., bioRxiv , 2023 (2023).
+[55] S. Matrenok, E. L. Andrianova, K. Avchaciov, D. I.
+Fleyshman, H. J. Huson, J. P. Loftus, J. J. Wakshlag,
+B. Zhang, V. N. Gladyshev, A. V. Gudkov, et al., bioRxiv
+, 2026 (2026).
+[56] V. N. Gladyshev, Aging Cell 15, 594 (2016).
+[57] D. Harman, Science of Aging Knowledge Environment
+2002, cp14 (2002).
+[58] D. Harman, Journal of the American Geriatrics Society
+20, 145 (1972).
+[59] M. E. Levine, A. T. Lu, A. Quach, B. H. Chen, T. L.
+Assimes, S. Bandinelli, L. Hou, A. A. Baccarelli, J. D.
+Stewart, Y. Li, et al., Aging 10, 573 (2018).
+[60] A. T. Lu, A. Quach, J. G. Wilson, A. P. Reiner, A. Aviv,
+K. Raj, L. Hou, A. A. Baccarelli, Y. Li, J. D. Stewart,
+et al., Aging (albany NY) 11, 303 (2019).
+[61] D. W. Belsky, A. Caspi, D. L. Corcoran, K. Sugden,
+R. Poulton, L. Arseneault, A. Baccarelli, K. Chamarti,
+X. Gao, E. Hannon, et al., elife 11, e73420 (2022).
+[62] B. L. Strehler and A. S. Mildvan, Science 132, 14 (1960).
+[63] A. Katzir et al., Journal Name
+(2021), on exponential
+rise of disease incidence; details to verify.
+[64] O. Karin, A. Agrawal, Z. Porat, V. Krizhanovsky, and
+U. Alon, Nature communications 10, 5495 (2019).
+[65] S. Horvath, K. Raj, D.-K. Ko, and et al., Nature Com-
+munications 9, 2568 (2018).
+[66] J. G. Ruby, M. Smith, and R. Bu!enstein, eLife 7, e31157
+
+
+=====PAGE=====
+
+13
+(2018).
+[67] R. Venz, T. Pekec, I. Katic, R. Ciosk, and C. Y. Ewald,
+eLife 10, e71335 (2021).
+[68] A. Moli`ere, J. Y. C. Park, A. Goyala, E. M. Vayndorf,
+B. Zhang, K.-C. Hsiung, et al., GeroScience 46, 5015
+(2024).
+
+
+=====PAGE=====
+
+Supplementary Files
+This is a list of supplementary files associated with this preprint. Click to download.
+SUPPLEMENTARY.pdf

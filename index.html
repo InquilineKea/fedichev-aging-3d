@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Fedichev-Gruber aging model: 3D robustness lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<header>
+  <div class="title">Aging regimes lab <span>Fedichev &amp; Gruber minimal model, with rule changes</span></div>
+  <nav>
+    <button data-tab="aging" class="on">Aging model</button>
+    <button data-tab="matrix">Robustness matrix</button>
+    <button data-tab="wealth">Sugarscape (Origin of Wealth)</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-aging" class="tab on">
+    <aside class="left" id="aging-controls"></aside>
+    <div class="view"><div class="canvas" id="aging-canvas"></div><div class="hud" id="aging-hud"></div><div class="legend" id="aging-legend"></div></div>
+    <aside class="right">
+      <div class="charts" id="aging-charts"></div>
+      <div class="claims" id="aging-claims"></div>
+    </aside>
+  </section>
+  <section id="tab-matrix" class="tab"><div id="matrix"></div></section>
+  <section id="tab-wealth" class="tab">
+    <aside class="left" id="wealth-controls"></aside>
+    <div class="view"><div class="canvas" id="wealth-canvas"></div><div class="hud" id="wealth-hud"></div><div class="legend" id="wealth-legend"></div></div>
+    <aside class="right">
+      <div class="charts" id="wealth-charts"></div>
+      <div class="claims" id="wealth-sweep"></div>
+    </aside>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+## Page 1: A Minimal Model Explains Aging Regimes and Guides Intervention Strategies
+URL: https://www.biorxiv.org/content/10.1101/2025.08.25.671954v3.full
+Published: 2025-08-27T00:00:00.000Z
+
+# A Minimal Model Explains Aging Regimes and Guides Intervention Strategies
+
+bioRxiv (Cold Spring Harbor Laboratory). Published: 2025-08-27. Preprint. 5 citations.
+
+## Authors
+
+- Peter O. Fedichev (GERO PTE. LTD., 133 Cecil Street 14-01 Keck Seng Tower, Singapore 069535;): h-index 38; 5,597 citations; corresponding author
+- Jan Gruber (National University of Singapore)
+
+## Topics
+
+- Genetics, Aging, and Longevity in Model Organisms
+- Telomeres, Telomerase, and Senescence
+- Evolution and Genetic Dynamics
+
+---
+
+# A Minimal Model Explains Aging Regimes and Guides Intervention Strategies
+
+## Abstract
+
+Aging varies widely across species yet exhibits universal statistical regularities, such as Gompertzian mortality and scaling laws, challenging efforts to link microscopic mechanisms with macroscopic outcomes. We present a minimal phenomenological model that captures these patterns by reducing complex physiology to three variables: a dynamic factor characterizing reversible physiological responses to stress, an entropic damage variable reflecting irreversible information loss, and a regulatory noise term. This framework reveals two fundamental aging regimes. In stable species, including humans, aging is driven by linear damage accumulation that gradually erodes resilience, producing a hyperbolic trajectory toward a maximum lifespan. In unstable species, such as mice and flies, intrinsic instability drives exponential divergence of biomarkers and mortality. Model predictions agree with DNA methylation dynamics, biomarker autocorrelation, and survival curves across taxa. Crucially, this regime-based view informs intervention strategies at three levels: (i) targeting dynamic hallmarks, (ii) reducing physiological noise, and (iii) slowing or reversing entropic damage-offering a roadmap from near-term healthspan gains to potential extension of human lifespan beyond current limits.
+
+## INTRODUCTION
+
+Aging displays remarkable diversity across species [1] . Short-lived animals such as flies or medflies often show late-life mortality deceleration and plateaus [2, 3] , whereas humans typically retain Gompertz-like acceleration until very late life [4] [5] [6] . Some species-such as certain turtles, rockfish, and the naked mole-rat-exhibit negligible senescence, showing little or no acceleration of mortality with age despite body sizes comparable to normally aging animals [7] [8] [9] . Across taxa, key indicators of functional health follow broadly shared trajectories: cardiorespiratory fitness, muscle mass and strength, and metabolic efficiency progressively decline; recovery from perturbations slows; homeostatic responses weaken; and longitudinal variability in performance increases [10] [11] [12] . These regularities point to the presence of universal features in aging dynamics, with distinct regimes-what may be called "normal" aging and negligible senescenceemerging from the same underlying principles [13, 14] .
+
+Such universal patterns suggest that aging across species may be captured by a small set of coarse-grained variables with clear biological meaning. In the language of statistical physics, this reflects a separation of scales: on timescales relevant to aging, the microscopic complexity of physiology reduces to a few slow, emergent variables that govern long-term dynamics. Building on our previous work [12, [15] [16] [17] [18] , we propose a minimal phenomenological model in which health trajectories and mortality are governed by three such variables: (1) a dynamic response factor z 0 capturing the level of stress responses and characterized by the recovery time (closely related to resilience), (2) an entropic damage variable Z representing configurational entropy or information irreversibly lost during the aging process, and (3) a regulatory noise strength D 0 quantifying the amplitude of stochastic physiological fluctuations. The central premise is that z 0 behaves as a fast variable whose stability margin is gradually eroded by the slow, linear accumulation of Z. This separation of timescales naturally yields two regimes: in the stable regime, biomarker means, variances, and recovery times all diverge hyperbolically as the stability threshold is approached, thereby defining the maximum lifespan; in the unstable regime, the stability margin collapses and both biomarkers and mortality accelerate approximately exponentially.
+
+Crucially, this theoretical understanding helps constrain the achievable effect sizes of anti-aging interventions. Therapies that act only on dynamic age-dependent factors (e.g., targeting specific hallmarks of aging) are inherently limited in stable species like humans, where resilience loss is driven mainly by damage accumulation. Larger and more durable gains would require reducing the systemic noise or slowing the damage accumulation rate itself, the latter offering the potential to shift maximum lifespan. This classification of intervention levels provides a principled map from biological targets to realistic clinical outcomes.
+
+In the following sections, we formalize this framework, linking resilience loss to thermodynamic irreversibility and critical dynamics, and derive its empirical signatures in longitudinal data across species. This manuscript is structured as follows: we first summarize universal fea-tures of aging across species (Section III), motivate and justify our approach to constructing a minimal theoretical framework (Section IV), and then derive and validate predictions against experimental data (Section V). Readers primarily interested in the biological and translational implications may skip directly to Sections VI and VII, where we discuss the relationship between aging and the second law of thermodynamics, therapeutic insights, and broader implications for developing effective anti-aging interventions.
+
+## AGEING AS AN EMERGENT PHENOMENON
+
+Complex systems are hierarchically organised: at each scale, new variables and tools become relevant, reflecting behaviours that emerge from many interacting components. As P. W. Anderson put it, "More is different" [19] : the properties of a large system are not reducible to those of its parts. Classic physics examples include superconductivity (cooperative electron pairing), turbulence (nonlinear hydrodynamics), phase transitions (macroscopic order and critical opalescence), and thermodynamic state variables such as temperature, which are sharply defined in the thermodynamic limit; in small systems, "effective temperatures" exist but fluctuate [20, 21] .
+
+A relevant analogy is the second law. Microscopic laws of classical and quantum mechanics are time-reversal symmetric, yet in macroscopic aggregates tiny uncertainties amplify under interactions, making reversal effectively impossible and producing a robust arrow of time via entropy increase [22, 23] . In this regime, coarsegrained, collective variables dominate prediction, while microstate details become inessential.
+
+The relationship between macro and micro is highly asymmetric. Over long timescales, a few emergent variables often suffice to describe dynamics, while most microscopic degrees of freedom contribute only through statistical aggregates. This coarse-graining underlies universality: many microscopically distinct systems share the same macroscopic laws [24, 25] . Conversely, macroscopic constraints (e.g., conservation laws and boundary conditions) restrict the admissible microstates in a statistical sense, providing an inferential "top-down" influence: as in Jaynes's maximum-entropy principle, where the least-biased microstate distribution is the one that maximises entropy subject to those constraints [26, 27] .
+
+Because of this asymmetry, predicting macroscopic behaviour from microscopic details alone is often intractable in practice. Complex systems are more often observed in certain states than engineered bottom-up. This poses a challenge for drug discovery against macroscopic phenotypes such as ageing and chronic diseases: interventions act on molecular targets, but desired outcomes are organismal, and the micro → macro map is indirect and nonlinear.
+
+Ageing exemplifies this situation: a slow, macroscopic process describable by a few effective variables yet arising from myriad microscopic events with clear separation of timescales. Direct inference from micro to macro dynamics is therefore unreliable, which helps explain why target-level interventions can yield unpredictable organism-level outcomes. A coarse-grained, system-level description can bridge molecular action to long-term phenotypic change and thereby support more rational strategies to extend healthspan and longevity.
+
+## PROBLEM STATEMENT AND EMPIRICAL TARGETS
+
+The variables that determine macroscopic healthspan, resilience, and mortality trajectories are not neatly labelled in any molecular inventory. They are distributed across pathways, context-dependent, and not traceable one-to-one to the microscopic components we can isolate in the laboratory. Rapid interactions and fluctuations at molecular and cellular scales, when integrated over long timeframes, give rise to the slow, large-scale process of organismal ageing. The rules governing this long-term behaviour reside at a different scale of organisation and time. This separation of scales implies that ageing cannot be fully understood-or reliably controlled-by studying molecular or cellular mechanisms in isolation.
+
+From physics, the concept of universality is directly relevant: systems with very different microscopic constituents and interactions can exhibit the same largescale behaviour for certain observables. Once coarsegrained, many distinct microstates map to the same macroscopic description, even though the microscopic details differ. In biology, evolutionary optimisation sculpts species-specific ("private") mechanisms of failure, such as extrachromosomal DNA circles in yeast [28] , yet the phenomenology of ageing displays striking regularities
