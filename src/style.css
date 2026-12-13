@@ -1,13 +1,16 @@
 :root { --bg:#0e1116; --panel:#161b22; --line:#2a313c; --fg:#d7dde5; --dim:#8b96a5; --acc:#58a6ff; --pass:#2ea043; --weak:#b58a1b; --fail:#c9423a; }
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif; }
-header { height:44px; display:flex; align-items:center; gap:24px; padding:0 14px; border-bottom:1px solid var(--line); background:var(--panel); }
+header { min-width:1080px; height:44px; display:flex; align-items:center; gap:24px; padding:0 14px; border-bottom:1px solid var(--line); background:var(--panel); }
 .title { font-weight:600; font-size:14px; } .title span { color:var(--dim); font-weight:400; margin-left:8px; font-size:12px; }
 nav { display:flex; gap:4px; }
 button { background:#21262d; color:var(--fg); border:1px solid var(--line); border-radius:5px; padding:5px 10px; font:inherit; cursor:pointer; }
 button:hover { border-color:var(--acc); } button.on { background:var(--acc); color:#04121f; border-color:var(--acc); }
 button:disabled { opacity:.5; cursor:default; }
-main { height:calc(100% - 44px); }
+main { height:calc(100% - 44px); min-width:1080px; }
+body { overflow-x:auto; }
+table.sweep { font-size:11px; } table.sweep th, table.sweep td { padding:3px 3px; }
+#wealth-sweep-out { overflow-x:auto; }
 .tab { display:none; height:100%; } .tab.on { display:grid; grid-template-columns:270px 1fr 400px; }
 #tab-matrix.on { display:block; overflow:auto; padding:14px 18px; }
 aside { background:var(--panel); overflow-y:auto; overflow-x:hidden; padding:10px 12px; }

@@ -213,6 +213,8 @@ export function initAging() {
     worker.postMessage({ type: 'ref', id: ++reqId, p, n: 3000, seed: 11 });
     claimsBox.innerHTML = '';
     claimsBtn.disabled = false;
+    claimsId = -1;
+    claimsBar.firstChild.style.width = '0';
     drawCharts();
   }
   worker.onmessage = ({ data: d }) => {
@@ -267,6 +269,7 @@ export function initAging() {
   CB.append(el('h3', {}, 'Claim check'), claimsBtn, claimsBar, claimsBox, el('p', { class: 'note' }, 'Runs 5 to 6 cohorts of 3000 (baseline, noise halved and doubled, damage slowed, a short z0 treatment). Interventions set on the left are ignored here.'));
   function showClaims(d) {
     claimsBtn.disabled = false;
+    claimsBar.firstChild.style.width = '100%';
     const t = el('table');
     for (const [id, text] of CLAIMS[p.regime]) { const c = d.claims[id]; t.append(el('tr', {}, el('td', { class: 'c' }, text), el('td', { class: 'g ' + c.grade }, { pass: 'holds', weak: 'partly', fail: 'breaks' }[c.grade]), el('td', { class: 't' }, c.text))); }
     claimsBox.innerHTML = '';

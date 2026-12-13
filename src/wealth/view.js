@@ -15,7 +15,7 @@ export function initWealth() {
   agents.frustumCulled = false;
   stage.scene.add(terrain, agents);
   const M = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color();
-  let sim, topH;
+  let sim, topH, sweepWorker = null;
 
   function reset() {
     sim = new Sugarscape(S.rules, { seed: S.seed });
@@ -28,6 +28,9 @@ export function initWealth() {
     }
     terrain.instanceMatrix.needsUpdate = true;
     document.getElementById('wealth-sweep-out').innerHTML = '';
+    if (sweepWorker) { sweepWorker.terminate(); sweepWorker = null; }
+    btn.disabled = false;
+    bar.firstChild.style.width = '0';
   }
 
   function paint() {
@@ -96,16 +99,16 @@ export function initWealth() {
   function sweep() {
     btn.disabled = true;
     out.innerHTML = '';
-    const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    const w = sweepWorker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
     w.onmessage = ({ data: d }) => {
       if (d.type === 'row') bar.firstChild.style.width = (100 * d.k) / d.total + '%';
-      if (d.type === 'done') { btn.disabled = false; w.terminate(); renderSweep(d.rows); }
+      if (d.type === 'done') { btn.disabled = false; w.terminate(); sweepWorker = null; renderSweep(d.rows); }
     };
     w.postMessage({ rules: S.rules, seeds: [3, 4] });
   }
   function renderSweep(rows) {
     const base = rows[0].out, f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : '–');
-    const cols = [['pop', 'Pop.', 0], ['gini', 'Gini', 2], ['top10', 'Top 10%', 2], ['meanW', 'Wealth', 0], ['life', 'Life', 0], ['starve', 'Starved', 2], ['gompR2', 'Gompertz R²', 2]];
+    const cols = [['pop', 'Pop.', 0], ['gini', 'Gini', 2], ['top10', 'Top 10%', 2], ['meanW', 'Wealth', 0], ['life', 'Life', 0], ['starve', 'Starv.', 2], ['gompR2', 'Gomp. R²', 2]];
     const t = el('table');
     t.append(el('tr', {}, el('th', {}, 'Rule change'), cols.map(([, l]) => el('th', {}, l))));
     for (const r of rows) {
@@ -117,7 +120,7 @@ export function initWealth() {
     }
     const tag = (x) => rows.find((r) => r.tag === x).out;
     const eo = tag('evOff'), en = tag('evOn'), ei = tag('evInh'), ea = tag('evAge');
-    const singles = rows.filter((r) => r.axis !== 'pairs');
+    const singles = rows.filter((r) => r.axis !== 'pairs' && Number.isFinite(r.out.gini));
     const v = (ok, text) => el('tr', {}, el('td', { class: 'g ' + (ok ? 'pass' : 'fail') }, ok ? 'holds' : 'breaks'), el('td', { class: 't' }, text));
     const c = el('table');
     c.append(
@@ -128,6 +131,7 @@ export function initWealth() {
       v(ea.gompR2 > 0.9, `Gompertz mortality survives inside an economy (Fedichev stable rule, hunger as stress): R² ${f(ea.gompR2)}, doubling ${f(ea.mrdt, 1)} ticks, ${f(100 * ea.starve, 0)}% starved.`),
     );
     out.innerHTML = '';
+    t.className = 'sweep';
     out.append(t, el('h3', {}, 'Claims from the book, on this ruleset'), c);
   }
 
