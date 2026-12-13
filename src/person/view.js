@@ -34,7 +34,7 @@ function makeFigure() {
 
 export function initPerson() {
   const S = { active: true, paused: false, noise: true, speed: 3, sev: 1, shock: 'hip', seed: 1 };
-  const stage = makeStage(document.getElementById('person-canvas'), { cam: [-8, 8.5, 21], target: [-0.8, 0.6, 1] });
+  const stage = makeStage(document.getElementById('person-canvas'), { cam: [-9.5, 10, 25], target: [-0.8, 0.6, 1] });
   const { scene } = stage;
 
   // valley surface
