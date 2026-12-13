@@ -80,3 +80,8 @@ a short treatment. "Partly" uses looser bounds (see `src/aging/analysis.js`).
 - The matrix changes one ingredient at a time; interactions are not swept.
 - Sugarscape reproduction is asexual budding with a wealth split, which caps individual
   wealth and lowers Gini; this is a rule choice, not a result about heredity in general.
+
+## Paper copy
+
+`paper/` holds the Research Square posting of the paper by P. O. Fedichev and J. Gruber,
+licensed CC BY 4.0, and its extracted text.

@@ -59,7 +59,7 @@ export function initMatrix(openInAging) {
     w.postMessage({ type: 'matrix', n: 2000 });
   }
 
-  fetch('/robustness.json').then((r) => r.json()).then((j) => { Object.assign(data, j); status.textContent = 'Showing precomputed results (3000 individuals per run).'; render(); })
+  fetch(import.meta.env.BASE_URL + 'robustness.json').then((r) => r.json()).then((j) => { Object.assign(data, j); status.textContent = 'Showing precomputed results (3000 individuals per run).'; render(); })
     .catch(() => { status.textContent = 'No precomputed results found; recompute.'; });
   return {};
 }
