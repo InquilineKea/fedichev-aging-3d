@@ -41,3 +41,10 @@ tr.axis td { background:#1b2129; color:var(--dim); font-size:11px; text-transfor
 .bar { height:4px; background:var(--line); border-radius:2px; margin:6px 0; } .bar div { height:100%; background:var(--acc); border-radius:2px; width:0; }
 td.num { text-align:right; font-variant-numeric:tabular-nums; } td.up { color:#6fdd8b; } td.dn { color:#ff8a80; }
 button.shock { display:block; width:100%; text-align:left; margin:4px 0; } button.shock.on { border-color:var(--amber, #ffb000); }
+
+#person-hud { white-space:normal; font:12.5px system-ui,sans-serif; min-width:200px; }
+#person-hud .big { font-size:20px; font-weight:600; }
+#person-hud table { border-collapse:collapse; margin:6px 0; width:100%; } #person-hud td { padding:1px 0; } #person-hud td:last-child { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; padding-left:14px; }
+#person-hud .gauge { position:relative; height:8px; border-radius:4px; background:linear-gradient(90deg,#3ddc84,#ffb000 60%,#ff5c5c); margin-top:6px; }
+#person-hud .gauge i { position:absolute; top:-3px; width:4px; height:14px; margin-left:-2px; background:#fff; border-radius:2px; }
+#person-hud .ends { display:flex; justify-content:space-between; font-size:10.5px; color:var(--dim); }

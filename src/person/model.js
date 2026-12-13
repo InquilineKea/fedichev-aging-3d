@@ -63,3 +63,11 @@ export function fatality(sh, sev, { n = 300, ages, seed = 5 } = {}) {
   }
   return out;
 }
+
+// What z0 looks like in measurable terms. Illustrative mapping only: Pyrkov et al. 2021 build DOSI
+// from a complete blood count and find the same dynamics in daily steps; their weights are not used here.
+const ZW20 = geom(20).zw;
+export const vitals = (z) => {
+  const d = (z - ZW20) / SIG40;
+  return { dosi: d, steps: 9000 * Math.exp(-0.35 * d), rdw: 13 + 0.45 * d, nlr: 1.8 * Math.exp(0.16 * d) };
+};

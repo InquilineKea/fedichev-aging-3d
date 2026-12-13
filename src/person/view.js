@@ -1,9 +1,10 @@
 // One human on the landscape: the valley ahead is the person's own future U(z0) by age.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { makeStage, label } from '../scene3d.js';
 import { el, slider, check, chartBox, drawChart } from '../ui.js';
 import { RNG } from '../rng.js';
-import { H, WK, DT, geom, U, drift, Z_DEAD, TMAX, SIG40, J40, SHOCKS, meanResponse, fatality } from './model.js';
+import { H, WK, DT, geom, U, drift, Z_DEAD, TMAX, SIG40, J40, SHOCKS, meanResponse, fatality, vitals } from './model.js';
 
 const XS = 13, DS = 14, HS = 3.6, NZ = 80, NA = 44, AHEAD = 30, ZLO = -4, ZHI = 15;
 const U0 = geom(20).rate ** 3 / (6 * H.g * H.g);
@@ -11,31 +12,59 @@ const xOf = (z) => -XS / 2 + ((Math.min(z, ZHI) - ZLO) / (ZHI - ZLO)) * XS;
 const hOf = (u) => HS * Math.max(-1, Math.min(1.3, u / U0));
 const smooth = (x) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); };
 
-function makeFigure() {
-  const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 });
-  const shirt = mat(0x4f8cff), skin = mat(0xe0b08c), hair = mat(0x5a3a22), trousers = mat(0x2b3442);
-  const root = new THREE.Group(), tilt = new THREE.Group(), torso = new THREE.Group();
-  root.add(tilt);
-  const limb = (m, len, r, x, y, parent) => {
-    const piv = new THREE.Group(); piv.position.set(x, y, 0);
-    const c = new THREE.Mesh(new THREE.CapsuleGeometry(r, len - 2 * r, 4, 10), m); c.position.y = -len / 2;
-    piv.add(c); parent.add(piv); return piv;
+function makeHuman() {
+  const root = new THREE.Group(), tip = new THREE.Group(), spine = [], mats = [];
+  root.add(tip);
+  const bed = new THREE.Group();
+  const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })); m.position.set(x, y, z); bed.add(m); };
+  box(1.0, 0.3, 2.1, 0x6b5a48, 0, 0.15, -1.0); box(0.94, 0.14, 2.0, 0xe8ecf2, 0, 0.37, -1.0); box(0.6, 0.1, 0.35, 0xffffff, 0, 0.47, -1.72); box(1.0, 0.7, 0.08, 0x6b5a48, 0, 0.35, -2.08);
+  bed.scale.set(1.25, 1, 1.2); root.add(bed);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), new THREE.MeshStandardMaterial({ color: 0x1b222c, roughness: 1 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -0.005, -0.7); root.add(floor);
+  const F = { root, bed, ready: false };
+  const base = import.meta.env.BASE_URL + 'models/', L = new GLTFLoader();
+  L.loadAsync(base + 'human.glb').then((a) => {
+    const b = a, m = a.scene; tip.add(m);
+    m.traverse((o) => {
+      if (o.isMesh) { o.frustumCulled = false; o.material.roughness = 0.8; if (o.material.name === 'Skin') o.material.color.set(0xc89572); mats.push({ m: o.material, c: o.material.color.clone(), hair: o.material.name === 'Hair' }); }
+      if (o.isBone && /^(Torso|Abdomen)$/.test(o.name)) spine.push(o);
+    });
+    F.mixer = new THREE.AnimationMixer(m);
+    const act = (n) => {
+      const c = b.animations.find((x) => x.name === n).clone();
+      c.tracks = c.tracks.filter((k) => k.name.endsWith('.quaternion'));
+      const A = F.mixer.clipAction(c); A.play(); return A;
+    };
+    F.walk = act('Walk'); F.idle = act('Idle'); F.fall = act('Death'); F.fall.setLoop(THREE.LoopOnce); F.fall.clampWhenFinished = true; F.fall.setEffectiveWeight(0); F.ready = true;
+  });
+  // walk 0..1 pace, stoop radians, lie 0..1, inBed 0..1, grey 0..1, dead bool
+  F.update = (dt, p) => {
+    bed.visible = p.inBed > 0.02;
+    tip.rotation.x = -p.lie * Math.PI / 2;
+    tip.position.set(0, p.lie * (0.12 + 0.36 * p.inBed), -0.05 * p.lie);
+    if (!F.ready) return;
+    if (p.fall && !F.down) { F.fall.reset(); F.fall.play(); }
+    F.down = p.fall; F.fw = (F.fw || 0) + ((p.fall ? 1 : 0) - (F.fw || 0)) * 0.15;
+    const up = (1 - p.lie) * (1 - F.fw), w = Math.max(0, Math.min(1, p.walk * 1.6)) * up;
+    F.walk.setEffectiveWeight(w); F.idle.setEffectiveWeight(Math.max(0.001, 1 - F.fw - w)); F.fall.setEffectiveWeight(F.fw);
+    F.walk.timeScale = 0.45 + 0.75 * p.walk;
+    F.mixer.update(p.dead && !p.fall ? 0 : dt);
+    tip.rotation.x += 0.45 * p.stoop * up;
+    for (const x of mats) {
+      x.m.color.copy(x.c);
+      if (x.hair) x.m.color.lerp(WHITE, p.grey);
+      if (p.dead) x.m.color.multiplyScalar(0.45);
+    }
   };
-  const legL = limb(trousers, 0.8, 0.085, -0.11, 0.8, tilt), legR = limb(trousers, 0.8, 0.085, 0.11, 0.8, tilt);
-  torso.position.y = 0.8; tilt.add(torso);
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.36, 4, 12), shirt); body.position.y = 0.36;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), skin); head.position.y = 0.9;
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.158, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.45), hair); cap.position.y = 0.905;
-  torso.add(body, head, cap);
-  const armL = limb(shirt, 0.6, 0.06, -0.27, 0.62, torso), armR = limb(shirt, 0.6, 0.06, 0.27, 0.62, torso);
-  root.scale.setScalar(1.45);
-  return { root, tilt, torso, legL, legR, armL, armR, shirt, hair, skin };
+  return F;
 }
+const WHITE = new THREE.Color(0xf2f2f2);
 
 export function initPerson() {
   const S = { active: true, paused: false, noise: true, speed: 3, sev: 1, shock: 'hip', seed: 1 };
-  const stage = makeStage(document.getElementById('person-canvas'), { cam: [-9.5, 10, 25], target: [-0.8, 0.6, 1] });
-  const { scene } = stage;
+  const stage = makeStage(document.getElementById('person-canvas'), { cam: [-3, 7, 27], target: [-0.5, 0.3, 2] });
+  const stageScene = stage.scene, scene = new THREE.Group();
+  scene.position.set(5.4, 0.6, 0); scene.scale.setScalar(0.78); stageScene.add(scene);
 
   // valley surface
   const geo = new THREE.BufferGeometry();
@@ -52,9 +81,12 @@ export function initPerson() {
     l.frustumCulled = false; scene.add(l); return l;
   };
   const wellLine = mkLine(0x3ddc84, NA + 1), barrLine = mkLine(0xff5c5c, NA + 1), youngLine = mkLine(0x9aa7b8, NZ + 1, true);
-  const fig = makeFigure();
-  scene.add(fig.root);
-  const lab = { well: label('healthy state', '#3ddc84', 0.8), barr: label('point of no return', '#ff5c5c', 0.8), young: label('same valley at age 30', '#9aa7b8', 0.7), axis: label('z0: physiological stress load  →', '#aab4c0', 0.8), fut: label('years ahead  →', '#aab4c0', 0.8), y10: label('+10 yr', '#6f7b8a', 0.7), y20: label('+20 yr', '#6f7b8a', 0.7), end: label('no valley left (age 120)', '#ffb000', 0.75) };
+  const fig = makeHuman();
+  fig.root.position.set(-4.6, -2.6, 6); fig.root.rotation.y = 0.5; fig.root.scale.setScalar(1.7);
+  stageScene.add(fig.root);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 16), new THREE.MeshStandardMaterial({ color: 0x4f8cff, roughness: 0.35, emissive: 0x112244 }));
+  scene.add(ball);
+  const lab = { well: label('healthy state', '#3ddc84', 0.9), barr: label('point of no return', '#ff5c5c', 0.8), young: label('same valley at age 30', '#9aa7b8', 0.7), axis: label('worse blood-test score (DOSI)  →', '#aab4c0', 0.9), me: label('this person today', '#8fb6ff', 0.85), fut: label('years ahead  →', '#aab4c0', 0.8), y10: label('+10 yr', '#6f7b8a', 0.7), y20: label('+20 yr', '#6f7b8a', 0.7), end: label('no valley left (age 120)', '#ffb000', 0.75) };
   scene.add(...Object.values(lab));
   lab.axis.position.set(-1, -1.3, DS / 2 + 2.2);
   lab.fut.position.set(-XS / 2 - 1.6, 0.2, 0);
@@ -62,9 +94,9 @@ export function initPerson() {
   lab.y10.position.set(-XS / 2 - 0.9, 0.2, dOf((10 / AHEAD) * NA)); lab.y20.position.set(-XS / 2 - 0.9, 0.2, dOf((20 / AHEAD) * NA));
 
   // state
-  let t, z, alive, rng, Jnow = 0, ep = null, buf = [], shocks = [], acc = 0, lastMs = performance.now(), phase = 0, lie = 0, deathNote = '', fat = null;
+  let t, z, alive, rng, Jnow = 0, ep = null, buf = [], shocks = [], acc = 0, lastMs = performance.now(), phase = 0, lie = 0, fallUntil = 0, zs = 0, bedridden = false, lastHud = 0, deathNote = '', fat = null;
   const reset = (age = 30) => {
-    t = age; const q = geom(t); z = q.zw; alive = true; rng = new RNG(S.seed * 7919 + Math.round(age)); Jnow = 0; ep = null; buf = []; deathNote = ''; lie = 0;
+    t = age; const q = geom(t); z = q.zw; alive = true; rng = new RNG(S.seed * 7919 + Math.round(age)); Jnow = 0; ep = null; buf = []; deathNote = ''; lie = 0; bedridden = false; fallUntil = 0;
   };
   reset();
 
@@ -73,6 +105,7 @@ export function initPerson() {
     const sh = SHOCKS[S.shock], mr = meanResponse(t, sh, S.sev);
     ep = { t0: t, sh, name: sh.label, tJ: t + sh.weeks * WK * 1, J: sh.J * S.sev * J40, mr, done: false, trace: buf.filter((b) => b.t > t - 4 * WK).map((b) => ({ ...b })), age: t };
     z += sh.kick * S.sev * SIG40;
+    if (/^Fall/.test(sh.label)) fallUntil = performance.now() + 1500;
     shocks.push({ age: t, rec: mr.rec });
   }
 
@@ -93,7 +126,7 @@ export function initPerson() {
     if (ep && !ep.done && t > Math.max(ep.tJ, ep.t0 + 3 * WK) && (z - q.zw < Math.sqrt(H.D0 / q.rate) || t > ep.t0 + 1.5)) ep.done = true;
   }
 
-  function redraw(now) {
+  function redraw(now, dtSec) {
     const young = geom(30);
     for (let j = 0; j <= NA; j++) {
       const tt = t + (j / NA) * AHEAD, J = Jnow * Math.exp(-j / 3), q = geom(tt, J), d = dOf(j);
@@ -121,27 +154,31 @@ export function initPerson() {
     const jEnd = ((TMAX - t) / AHEAD) * NA;
     lab.end.visible = jEnd > 0 && jEnd <= NA; if (lab.end.visible) lab.end.position.set(xOf(4), 1.2, dOf(jEnd));
 
-    // figure
-    const frac = q0.ok ? (z - q0.zw) / (q0.zb - q0.zw) : 1;
-    const lieT = alive ? Math.max(Jnow > 0 ? 1 : 0, smooth((frac - 0.45) / 0.4)) : 1;
-    lie += (lieT - lie) * 0.12;
-    const vital = alive ? (1 - lie) * Math.max(0.25, 1 - t / 140) : 0;
-    phase += S.paused ? 0 : 0.14 * vital + 0.02 * (1 - lie) * (alive ? 1 : 0);
-    const sw = Math.sin(phase) * 0.55 * vital;
-    fig.legL.rotation.x = sw; fig.legR.rotation.x = -sw; fig.armL.rotation.x = -sw * 0.8; fig.armR.rotation.x = sw * 0.8;
-    fig.torso.rotation.x = -(0.04 + 0.5 * smooth((t - 55) / 60) + 0.35 * Math.max(0, Math.min(1, frac))) * (1 - lie);
-    fig.tilt.rotation.z = -lie * Math.PI / 2;
-    const zs = alive ? z : ZHI - 1.2;
-    fig.root.position.set(xOf(zs), hOf(U(Math.min(zs, ZHI), t, Jnow)) + 0.02 + lie * 0.2, DS / 2 - 0.35);
-    const s = Math.max(0, Math.min(1, frac));
-    fig.shirt.color.setRGB(0.31 + 0.6 * s, 0.55 - 0.3 * s, 1 - 0.75 * s);
-    if (!alive) fig.shirt.color.setRGB(0.4, 0.4, 0.42);
-    const gy = smooth((t - 40) / 45); fig.hair.color.setRGB(0.35 + 0.55 * gy, 0.23 + 0.67 * gy, 0.13 + 0.77 * gy);
+    // person and ball
+    const frac = q0.ok ? (z - q0.zw) / (q0.zb - q0.zw) : 1, s01 = Math.max(0, Math.min(1, frac));
+    const falling = now < fallUntil;
+    if (alive) bedridden = Jnow > 0 && !falling;
+    lie += ((bedridden ? 1 : 0) - lie) * 0.1;
+    zs += (z - zs) * 0.08;
+    const v = vitals(zs), pace = alive ? Math.max(0, Math.min(1, v.steps / 9000)) : 0;
+    fig.update(S.paused ? 0 : dtSec, { walk: pace, stoop: 0.05 + 0.45 * smooth((t - 55) / 60) + 0.3 * s01, lie, inBed: lie, fall: !bedridden && (!alive || falling || frac > 0.7), grey: smooth((t - 40) / 45), dead: !alive });
+    const zb_ = alive ? z : ZHI - 1.2;
+    ball.position.set(xOf(zb_), hOf(U(Math.min(zb_, ZHI), t, Jnow)) + 0.42, DS / 2 - 0.5);
+    ball.material.color.setRGB(0.31 + 0.6 * s01, 0.55 - 0.3 * s01, 1 - 0.75 * s01);
+    if (!alive) ball.material.color.setRGB(0.4, 0.4, 0.42);
+    lab.me.position.set(ball.position.x, ball.position.y + 0.8, ball.position.z);
 
-    const sig = q0.ok ? Math.sqrt(H.D0 / q0.rate) : NaN;
-    hud.textContent = `age ${t.toFixed(1)} yr    ${alive ? (ep && !ep.done ? 'SLOW MOTION (weeks): ' + ep.name : 'healthy life at ' + S.speed + ' yr/s') : 'DEAD'}\n` +
-      (q0.ok ? `recovery time ${(52 / q0.rate).toFixed(1)} wk   barrier ${((q0.zb - q0.zw) / sig).toFixed(1)} x everyday fluctuation` : 'no stable state left') +
-      (Jnow > 0 ? '\nsustained stress on: the valley itself is tilted' : '') + (deathNote ? '\n' + deathNote : '');
+    if (now - lastHud > 250) {
+      lastHud = now;
+      const steps = !alive ? 0 : bedridden ? v.steps * 0.05 : falling ? 0 : v.steps;
+      const state = !alive ? '<b style="color:#ff5c5c">Died</b>' : ep && !ep.done ? `<b style="color:#ffb000">${ep.name}</b> · slow motion, weeks` : 'Everyday life';
+      hud.innerHTML = `<div class="big">Age ${t.toFixed(1)}</div><div>${state}</div>` +
+        `<table><tr><td>Steps today</td><td>${(Math.round(steps / 100) * 100).toLocaleString()}</td></tr>` +
+        `<tr><td>Blood test: RDW</td><td>${alive ? v.rdw.toFixed(1) + ' %' : '–'}</td></tr><tr><td>Blood test: NLR</td><td>${alive ? v.nlr.toFixed(1) : '–'}</td></tr>` +
+        `<tr><td>Bounce-back time</td><td>${q0.ok ? (52 / q0.rate).toFixed(0) + ' wk' : 'none'}</td></tr></table>` +
+        `<div class="gauge"><i style="left:${(4 + 92 * s01).toFixed(0)}%"></i></div><div class="ends"><span>healthy</span><span>point of no return</span></div>` +
+        (bedridden ? '<div style="color:#ffb000">Injury/illness is tilting the valley</div>' : '') + (deathNote ? `<div style="color:#ff5c5c">${deathNote}</div>` : '');
+    }
     if (now - lastChart > 120) { lastChart = now; charts(); }
   }
 
@@ -162,16 +199,16 @@ export function initPerson() {
   const mark = () => { for (const k in sb) sb[k].classList.toggle('on', k === S.shock); };
   mark();
   slider(C, 'Severity', { min: 0.5, max: 2, step: 0.1, value: 1, fmt: (v) => '×' + v.toFixed(1) }, (v) => { S.sev = v; refat(); });
-  C.append(el('p', { class: 'note', html: 'A disruption is an instant kick to z0 (the person is thrown up the valley side) plus, for injuries and illness, a stress force J lasting some weeks, which tilts the valley itself and lowers the barrier. Time slows to weeks until the person is back in the valley or over the ridge. Shock sizes are my assumptions, not measured.' }));
+  C.append(el('p', { class: 'note', html: 'A fall knocks the body off balance at once: the ball is thrown up the valley side. An injury or illness also keeps pushing for weeks: the whole valley tilts and its rim drops. Time slows to weeks until the ball rolls back or goes over the rim. Shock sizes are my assumptions, not measured.' }));
   C.append(el('h3', {}, 'Grounding'));
   C.append(el('table', { class: 'sweep', html: '<tr><th>Human quantity</th><th>Paper</th><th>This model</th></tr><tr><td>Lifespan limit</td><td>about 120 yr</td><td>120</td></tr><tr><td>Mean / median life</td><td>70–80 yr</td><td>78</td></tr><tr><td>Mortality doubling</td><td>about 8 yr</td><td>7.7</td></tr><tr><td>Recovery time at 40</td><td>about 4 wk</td><td>6.1</td></tr>' }));
-  C.append(el('p', { class: 'note', html: 'z0 stands for what the paper measures in people as a dynamic frailty indicator from blood counts and step counts (Pyrkov et al. 2021). All four numbers cannot be matched at once with Eq. 1; I matched the first three.' }));
+  C.append(el('p', { class: 'note', html: 'DOSI (dynamic organism state indicator, Pyrkov et al. 2021) is one number computed from a routine blood count; daily step counts fluctuate and recover the same way. It is the model\'s z0. The steps, RDW (red-cell size spread) and NLR (neutrophil/lymphocyte ratio) shown are my illustrative read-outs of z0, not Pyrkov\'s weights. All four numbers above cannot be matched at once with Eq. 1; I matched the first three.' }));
   const hud = document.getElementById('person-hud');
-  document.getElementById('person-legend').innerHTML = 'The valley is U(z0) for this person; each row further back is the same valley some years ahead. Green = healthy state, red = barrier top; they close in and meet at 120. Shirt colour = how far up the barrier side (blue → red). The figure lies down when bedridden or more than about halfway to the ridge.';
+  document.getElementById('person-legend').innerHTML = '<b>Ball</b> = this person\'s blood-test score today. <b>Valley</b> = how strongly the body pulls it back to healthy (green). <b>Red rim</b> = point of no return. Rows further back = the same valley in later years: it gets shallower and vanishes at 120.';
 
   // ---------- charts ----------
   const R = document.getElementById('person-charts');
-  const c1 = chartBox(R, 'State z0 around the disruption'), c2 = chartBox(R, 'Recovery time by age (weeks)'), c3 = chartBox(R, 'Chance of dying within a year, by age');
+  const c1 = chartBox(R, 'Blood-test score (DOSI) around the disruption'), c2 = chartBox(R, 'Recovery time by age (weeks)'), c3 = chartBox(R, 'Chance of dying within a year, by age');
   let lastChart = 0;
   const refat = () => { fat = fatality(SHOCKS[S.shock], S.sev); };
   refat();
@@ -197,11 +234,11 @@ export function initPerson() {
     if (S.active) {
       if (!S.paused && alive) {
         const slow = ep && !ep.done;
-        acc += ((slow ? 10 * WK : S.speed) * dtMs) / 1000 / DT;
+        acc += ((slow ? 2.5 * WK : S.speed) * dtMs) / 1000 / DT;
         while (acc >= 1 && alive) { step(); acc -= 1; if (!slow !== !(ep && !ep.done)) { acc = 0; break; } }
         if (t >= 129) { alive = false; deathNote = 'reached the end of the simulated range'; }
       }
-      redraw(now);
+      redraw(now, dtMs / 1000);
       stage.render();
     }
     requestAnimationFrame(tick);
