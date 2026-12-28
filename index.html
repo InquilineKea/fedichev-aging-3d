@@ -2,22 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Fedichev-Gruber aging model: 3D robustness lab</title>
+<title>Fedichev–Gruber Aging Regimes Lab | Resilience Landscapes, Critical Slowing and Model Robustness</title>
+<meta name="description" content="Explore the Fedichev–Gruber minimal aging model in an interactive resilience landscape, 3D human and cohort simulations, numerical robustness matrix and Sugarscape sandbox. Educational model, not clinical prediction.">
+<link rel="canonical" href="https://inquilinekea.github.io/fedichev-aging-3d/">
+<meta property="og:title" content="Fedichev–Gruber Aging Regimes Lab"><meta property="og:description" content="Explore a latent stress landscape and compare recovery, barrier escape, aging regimes, and sensitivity to modeling assumptions."><meta property="og:url" content="https://inquilinekea.github.io/fedichev-aging-3d/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fedichev–Gruber Aging Regimes Lab","description":"Interactive educational aging resilience and model robustness simulation.","url":"https://inquilinekea.github.io/fedichev-aging-3d/","applicationCategory":"EducationalApplication","operatingSystem":"Web browser"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
 <header>
   <div class="title">Aging regimes lab <span>Fedichev &amp; Gruber minimal model, with rule changes</span></div>
-  <nav>
-    <button data-tab="person" class="on">One human</button>
+  <nav aria-label="Experiments">
+    <button data-tab="guide" class="on" aria-pressed="true">Start here</button>
+    <button data-tab="person">One human</button>
     <button data-tab="aging">Cohort model</button>
     <button data-tab="matrix">Robustness matrix</button>
     <button data-tab="wealth">Sugarscape (Origin of Wealth)</button>
   </nav>
 </header>
 <main>
-  <section id="tab-person" class="tab on">
+  <section id="tab-guide" class="tab on">
+    <div class="guide-wrap">
+      <div class="guide-hero"><div class="guide-kicker">THE GEOMETRY OF RESILIENCE · AN EDUCATIONAL MODEL ATLAS</div><h1>Aging is a landscape, not simply a clock.</h1><p>In the Fedichev–Gruber minimal model, a changing physiological state is pulled toward a stable well. Irreversible damage slowly erodes the restoring force; noise can push the state across a barrier before the well disappears. Explore this mathematical hypothesis before entering its 3D simulation.</p><div class="guide-chips"><span>Eq. 1 · exact same human preset</span><span>Interactive 2D · no WebGL required</span><span>Local calculations, no personal data</span></div></div>
+      <div class="guide-panel"><div class="guide-kicker">01 / START WITH TWO QUESTIONS</div><h2>Why is a disturbance harder to recover from?</h2><p>Move the age slider to alter accumulated damage, then add a sustained force to tilt the potential without changing the damage itself.</p>
+      <div class="guide-controls"><label>Age <output id="guide-age-out">40 years</output><input id="guide-age" type="range" min="20" max="115" value="40"></label><label>Sustained force (units of J₄₀) <output id="guide-force-out">0.0 ×</output><input id="guide-force" type="range" min="0" max="5" step=".1" value="0"></label><label class="guide-check"><input type="checkbox" id="guide-compare" checked> Show age-40 baseline</label></div>
+      <div class="btns"><button data-guide-case="40,0">Age 40</button><button data-guide-case="80,0">Age 80</button><button data-guide-case="100,0">Age 100</button><button data-guide-case="80,1.5">Age 80 + load</button></div>
+      <div class="guide-grid"><div><canvas id="guide-landscape" width="900" height="440" aria-label="Analytic potential curves comparing age and sustained stress"></canvas><div id="guide-legend"></div></div><div><div id="guide-metrics" class="guide-metrics"></div><p id="guide-reading" class="guide-note" aria-live="polite">Calculating the model's instantaneous geometry…</p></div></div>
+      <details><summary>What do the equations and units mean?</summary><p>Model state z₀ follows dz₀/dt = −ε(Z)z₀ + g z₀² + λZ + J₀ + f₀(t), with damage dZ/dt = θ and ε(Z)=ε₀ − λ′Z. A sustained stress adds J to the force. The potential is U(z₀)=εz₀²/2 − gz₀³/3 − (λZ+J₀+J)z₀. At fixed age, the local stable and unstable roots are (ε ∓ √D)/(2g), D=ε²−4g(λZ+J₀+J). The recovery rate is √D, time constant 52/√D weeks, and barrier height D^(3/2)/(6g²). J₄₀ is the force corresponding to one local RMS displacement at age 40, defined in the existing model. Local RMS √(D₀/√D) is a linearized equilibrium approximation; near a vanishing barrier it stops being reliable. The plot freezes age and subtracts each unforced minimum as a visual reference. This is not a trajectory or an individualized frailty score.</p></details>
+      </div>
+      <div class="guide-panel"><div class="guide-kicker">02 / CHOOSE AN EXPERIMENT</div><h2>Four ways to interrogate the model</h2><div class="guide-cards">
+        <article><small>01 · Individual</small><h3>One human</h3><p>Jump to a model age, induce a fall or illness, and watch a simulated stress trajectory. Compare noise-free recovery with a stochastic life.</p><button data-open-tab="person">Enter 3D human →</button></article>
+        <article><small>02 · Population</small><h3>Cohort model</h3><p>See survival, log mortality, recovery rate and variance. Change model assumptions and intervention parameters; pin the previous curve.</p><button data-open-tab="aging">Open cohort model →</button></article>
+        <article><small>03 · Robustness</small><h3>Claim matrix</h3><p>Compare precomputed cohort simulations across damage, noise, environment and representation variants. Read the numerical thresholds behind each cell.</p><button data-open-tab="matrix">Inspect robustness →</button></article>
+        <article><small>04 · Analogy</small><h3>Sugarscape</h3><p>Explore how agent rules, trade, inheritance and environmental cycles shape distributions. A separate toy ecosystem, not experimental evidence about human aging.</p><button data-open-tab="wealth">Open Sugarscape →</button></article>
+      </div></div>
+      <div class="guide-panel guide-limit"><div class="guide-kicker">03 / KNOW WHAT YOU ARE LOOKING AT</div><h2>Model claims are not clinical predictions</h2><p>The human preset was tuned to three approximate values in the paper (120-year model saddle-node, median near 78 years, mortality doubling ≈7.7 years); it predicts a recovery time of 6.1 weeks at age 40 rather than the quoted ~4. A model barrier crossing is not a known medical threshold. Disturbance magnitudes, steps, RDW and NLR displays are illustrative approximations rather than measurements. The 120-year parameter is not a universal individual lifespan limit, and none of the model sliders directly represent a proven treatment.</p><p>Sources: <a href="https://doi.org/10.21203/rs.3.rs-9921219/v1">Fedichev &amp; Gruber, A Minimal Model Explains Aging Regimes and Guides Intervention Strategies (Research Square preprint)</a> · <a href="https://doi.org/10.1101/2025.08.25.671954">Earlier bioRxiv preprint</a> · <a href="https://github.com/InquilineKea/fedichev-aging-3d">Code, thresholds, provenance and limitations</a>. The matrix changes one ingredient at a time and cannot establish all interactions.</p></div>
+    </div>
+  </section>
+  <section id="tab-person" class="tab">
     <aside class="left" id="person-controls"></aside>
     <div class="view"><div class="canvas" id="person-canvas"></div><div class="hud" id="person-hud"></div><div class="legend" id="person-legend"></div></div>
     <aside class="right"><div class="charts" id="person-charts"></div></aside>

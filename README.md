@@ -87,3 +87,8 @@ a short treatment. "Partly" uses looser bounds (see `src/aging/analysis.js`).
 
 `paper/` holds the Research Square posting of the paper by P. O. Fedichev and J. Gruber,
 licensed CC BY 4.0, and its extracted text.
+
+
+## Start here: landscape intuition and accessible controls
+
+The public entry now opens a lightweight analytical 2D snapshot of the identical human model (no WebGL required). At fixed age compare the unforced and force-tilted potentials, the age-40 reference, the restoring root, escape barrier, local small-disturbance recovery time and barrier height relative to noise. All are calculated from the model's existing Eq. 1 parameter values, not fitted to new data. The 3D individual, cohort, robustness matrix and Sugarscape modules retain their numerical engines and can be opened directly via `?tab=person`, `?tab=aging`, `?tab=matrix` or `?tab=wealth`. Narrow layouts stack the viewer and controls; matrix cells can be tapped or keyboard focused to read their actual diagnostics. If a 3D context fails, the guide and cached matrix still work. The older 3D vital displays and perturbation labels remain synthetic teaching assumptions, not medical assessments.

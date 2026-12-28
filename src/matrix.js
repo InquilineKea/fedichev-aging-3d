@@ -10,14 +10,14 @@ export function initMatrix(openInAging) {
   const head = el('div', {},
     el('h2', {}, 'Which conclusions survive which change?'),
     el('p', {}, 'Each row changes exactly one ingredient of the paper model; each column is one conclusion of the paper, re-tested numerically on a simulated cohort. ',
-      'Green = holds, amber = holds only qualitatively, red = breaks. Hover a cell for the measured numbers; click a row label to open that variant in the 3D view. ',
+      'Green = holds, amber = holds only qualitatively, red = breaks. Tap, focus or hover a cell for the measured numbers; click a row label to open that variant in the 3D view. ',
       'Thresholds are my own and are listed in the README; parameters are illustrative, not fitted.'));
   const bar = el('div', { class: 'bar' }, el('div'));
   const status = el('span', { class: 'note' }, '');
   const btn = el('button', { onclick: recompute }, 'Recompute in browser (about 3 min)');
-  const detail = el('p', { class: 'note' }, '');
+  const detail = el('p', { class: 'guide-note', role: 'status', 'aria-live': 'polite' }, 'Select a matrix cell to read its actual diagnostic values.');
   const tables = el('div');
-  root.append(head, el('div', { class: 'btns' }, btn, status), bar, tables, detail);
+  root.append(head, el('div', { class: 'btns' }, btn, status), bar, detail, tables);
 
   function render() {
     tables.innerHTML = '';
@@ -35,13 +35,14 @@ export function initMatrix(openInAging) {
           el('td', { class: 'num' }, `${row.med.toFixed(1)} / ${row.q99.toFixed(1)} / ${Number.isFinite(row.tMax) && row.tMax !== null ? row.tMax.toFixed(1) : 'none'}`),
           defs.map(([id, label]) => {
             const c = row.claims[id];
-            return el('td', { class: 'g ' + c.grade, title: c.text, onmouseenter: () => { detail.textContent = `${row.label} | ${label}: ${c.text}`; } }, MARK[c.grade]);
+            const reveal = () => { detail.textContent = `${row.label} | ${label}: ${c.text}`; };
+            return el('td', { class: 'g ' + c.grade, title: c.text, tabindex: '0', role: 'button', 'aria-label': `${row.label} ${label}: ${MARK[c.grade]}`, onmouseenter: reveal, onfocus: reveal, onclick: reveal, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } } }, MARK[c.grade]);
           })));
       }
       const others = m.rows.filter((r) => r.axis !== 'baseline');
       t.append(el('tr', {}, el('td', {}, el('b', {}, 'Survives (holds / partly / breaks)')), el('td'),
         defs.map(([id]) => { const k = (g) => others.filter((r) => r.claims[id].grade === g).length; return el('td', { class: 'num' }, `${k('pass')} / ${k('weak')} / ${k('fail')}`); })));
-      tables.append(el('h2', {}, preset === 'stable' ? 'Stable regime (human-like preset)' : 'Unstable regime (fly/worm-like preset)'), t);
+      tables.append(el('h2', {}, preset === 'stable' ? 'Stable regime (human-like preset)' : 'Unstable regime (fly/worm-like preset)'), el('div', {class:'matrix-scroll'},t));
     }
   }
 
@@ -56,6 +57,7 @@ export function initMatrix(openInAging) {
       if (d.type === 'matrixPart') { data[d.preset] = d.m; render(); }
       if (d.type === 'matrix') { btn.disabled = false; status.textContent = 'Recomputed with 2000 individuals per run.'; w.terminate(); }
     };
+    w.onerror = () => { btn.disabled = false; status.textContent = 'Recompute failed; reload to restore cached results.'; w.terminate(); };
     w.postMessage({ type: 'matrix', n: 2000 });
   }
 
