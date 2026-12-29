@@ -1,5 +1,7 @@
 # Aging regimes lab
 
+[**Open the lab**](https://inquilinekea.github.io/fedichev-aging-3d/)
+
 Interactive 3D simulation of the minimal aging model of Fedichev & Gruber,
 "A Minimal Model Explains Aging Regimes and Guides Intervention Strategies"
 (bioRxiv 10.1101/2025.08.25.671954), built to test which of its conclusions survive
